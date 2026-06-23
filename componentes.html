@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Componentes Electrónicos - Electromecánica</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0d1229 100%); color: #ffffff; overflow: hidden; height: 100vh; display: flex; justify-content: center; align-items: center; }
+.presentation-container { width: 100%; max-width: 1200px; height: 100vh; max-height: 700px; position: relative; display: flex; flex-direction: column; }
+.slide { display: none; width: 100%; height: 100%; padding: 45px 60px; animation: fadeIn 0.5s ease-in-out; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.slide.active { display: flex; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.slide-1 { background: radial-gradient(circle at center, rgba(0,230,118,0.1) 0%, transparent 70%); }
+.slide-1 h1 { font-size: 4.2rem; font-weight: 800; background: linear-gradient(135deg, #00e676, #00bcd4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 15px; }
+.slide-1 .subtitle { font-size: 1.6rem; color: #a0aec0; margin-bottom: 30px; }
+.slide-1 .tagline { font-size: 1.2rem; color: #00e676; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 30px; border: 2px solid rgba(0,230,118,0.3); padding: 10px 30px; border-radius: 30px; }
+.slide-1 .preview { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; max-width: 800px; margin-top: 20px; }
+.slide-1 .tag { background: rgba(0,230,118,0.1); border: 1px solid rgba(0,230,118,0.3); padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; color: #00e676; }
+
+.slide-2 h2 { font-size: 2.3rem; color: #00e676; margin-bottom: 30px; }
+.class-container { display: flex; gap: 40px; max-width: 1000px; }
+.c-card { flex: 1; background: rgba(255,255,255,0.05); border: 2px solid rgba(0,230,118,0.2); border-radius: 20px; padding: 30px; text-align: left; }
+.c-card h3 { font-size: 1.4rem; color: #00e676; margin-bottom: 20px; text-align: center; padding-bottom: 10px; border-bottom: 2px solid rgba(0,230,118,0.2); }
+.c-card ul { list-style: none; }
+.c-card li { font-size: 1rem; color: #e2e8f0; line-height: 2; padding-left: 25px; position: relative; }
+.c-card li::before { content: "▸"; position: absolute; left: 0; color: #00e676; font-weight: 700; }
+.c-card .desc { font-size: 0.9rem; color: #8892b0; margin-top: 15px; line-height: 1.6; text-align: center; }
+
+.comp-slide h2 { font-size: 2.3rem; color: #00e676; margin-bottom: 10px; }
+.comp-slide .sym { font-size: 1.2rem; color: #00bcd4; font-weight: 700; margin-bottom: 25px; }
+.comp-layout { display: flex; gap: 40px; max-width: 1100px; align-items: flex-start; }
+.comp-info { flex: 1; text-align: left; }
+.comp-info h3 { font-size: 1.2rem; color: #ffc107; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid rgba(255,193,7,0.2); }
+.comp-info p, .comp-info li { font-size: 0.95rem; color: #e2e8f0; line-height: 1.7; margin-bottom: 8px; }
+.comp-info ul { list-style: none; padding-left: 0; }
+.comp-info li::before { content: "•"; color: #00e676; font-weight: 700; margin-right: 10px; }
+.comp-vis { width: 350px; flex-shrink: 0; }
+.ind-tag { display: inline-block; background: rgba(255,87,34,0.15); border: 1px solid #ff5722; color: #ff5722; padding: 4px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: 600; margin-left: 10px; }
+
+.comp-table { width: 100%; max-width: 1000px; border-collapse: collapse; font-size: 0.9rem; }
+.comp-table th { background: rgba(0,230,118,0.2); color: #00e676; padding: 12px 15px; font-size: 1rem; text-align: center; }
+.comp-table td { padding: 10px 15px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; }
+.comp-table tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+.comp-table .cname { color: #ffc107; font-weight: 700; }
+
+.sum-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1000px; }
+.sum-card { background: rgba(255,255,255,0.05); border: 2px solid rgba(0,230,118,0.2); border-radius: 15px; padding: 20px; text-align: left; }
+.sum-card h3 { color: #ffc107; font-size: 1.1rem; margin-bottom: 10px; }
+.sum-card p { color: #a0aec0; font-size: 0.85rem; line-height: 1.5; }
+
+.back-btn { position: fixed; top: 20px; left: 20px; background: rgba(0,230,118,0.2); border: 2px solid #00e676; color: #00e676; padding: 8px 20px; border-radius: 25px; text-decoration: none; font-size: 0.9rem; font-weight: 600; z-index: 2000; transition: all 0.3s; }
+.back-btn:hover { background: #00e676; color: #0a0e27; }
+
+.nav-controls { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; background: rgba(0,0,0,0.5); padding: 12px 25px; border-radius: 50px; backdrop-filter: blur(10px); z-index: 1000; }
+.nav-btn { background: rgba(0,230,118,0.2); border: 2px solid #00e676; color: #00e676; padding: 8px 20px; border-radius: 25px; cursor: pointer; font-size: 0.95rem; font-weight: 600; transition: all 0.3s; }
+.nav-btn:hover { background: #00e676; color: #0a0e27; }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.slide-counter { font-size: 1rem; color: #a0aec0; min-width: 70px; text-align: center; }
+.slide-counter span { color: #00e676; font-weight: 700; }
+.progress-bar { position: fixed; bottom: 0; left: 0; height: 4px; background: linear-gradient(90deg, #00e676, #00bcd4); transition: width 0.3s; z-index: 1000; }
+.kb-hint { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+@media (max-width: 900px) {
+    .slide { padding: 25px 30px; }
+    .slide-1 h1 { font-size: 2.5rem; }
+    .class-container, .comp-layout { flex-direction: column; }
+    .comp-vis { width: 100%; }
+    .sum-grid { grid-template-columns: 1fr; }
+    .comp-table { font-size: 0.75rem; }
+}
+</style>
+</head>
+<body>
+<a href="index.html" class="back-btn">← Volver al inicio</a>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="presentation-container">
+
+    <!-- SLIDE 1: Portada -->
+    <div class="slide slide-1 active">
+        <h1>COMPONENTES ELECTRÓNICOS</h1>
+        <p class="subtitle">Fundamentos para Electromecánica Industrial</p>
+        <div class="tagline">⚡ Pasivos · Activos · Control · Protección</div>
+        <div class="preview">
+            <span class="tag">🔧 Resistencia</span>
+            <span class="tag">⚡ Condensador</span>
+            <span class="tag">🌀 Bobina</span>
+            <span class="tag">➡️ Diodo</span>
+            <span class="tag">🔌 Transistor</span>
+            <span class="tag">🔲 Tiristor</span>
+            <span class="tag">🔀 Relé</span>
+            <span class="tag">🔑 Interruptor</span>
+            <span class="tag">🛡️ Fusible</span>
+            <span class="tag">🎚️ Potenciómetro</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: Clasificación -->
+    <div class="slide slide-2">
+        <h2>Clasificación de Componentes</h2>
+        <div class="class-container">
+            <div class="c-card">
+                <h3>🔷 Componentes Pasivos</h3>
+                <ul>
+                    <li>Resistencia (R)</li>
+                    <li>Condensador (C)</li>
+                    <li>Bobina / Inductor (L)</li>
+                    <li>Resistencia Variable</li>
+                </ul>
+                <p class="desc">No generan energía. Solo consumen o almacenan. No requieren fuente externa.</p>
+            </div>
+            <div class="c-card">
+                <h3>🔶 Componentes Activos</h3>
+                <ul>
+                    <li>Diodo (D)</li>
+                    <li>Transistor (Q, T)</li>
+                    <li>Tiristor / SCR (Th)</li>
+                </ul>
+                <p class="desc">Controlan el flujo de corriente. Pueden amplificar, rectificar o conmutar. Basados en semiconductores.</p>
+            </div>
+            <div class="c-card">
+                <h3>⚙️ Control y Protección</h3>
+                <ul>
+                    <li>Interruptores, Conmutadores, Pulsadores</li>
+                    <li>Fusibles y Disyuntores</li>
+                    <li>Relés (Electromecánicos y SSR)</li>
+                </ul>
+                <p class="desc">Controlan el circuito (ON/OFF) o protegen contra sobrecargas y cortocircuitos.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: RESISTENCIA -->
+    <div class="slide comp-slide slide-3">
+        <h2>1. RESISTENCIA <span class="ind-tag">INDUSTRIAL</span></h2>
+        <div class="sym">Símbolo: R | Unidad: Ohmio (Ω) | Componente PASIVO</div>
+        <div class="comp-layout">
+            <div class="comp-info">
+                <h3>📋 Definición</h3>
+                <p>Componente que se opone al paso de la corriente eléctrica, convirtiendo energía eléctrica en calor (Efecto Joule). Es el componente más utilizado en cualquier circuito.</p>
+                <h3>🔧 Funciones en Electromecánica</h3>
+                <ul>
+                    <li>Limitar corriente (proteger LEDs, transistores)</li>
+                    <li>División de voltaje (divisores resistivos)</li>
+                    <li>Polarización de transistores y tiristores</li>
+                    <li>Resistencias de carga en motores y frenos</li>
+                    <li>Resistencias de arranque en motores</li>
+                    <li>Resistencias de frenado regenerativo</li>
+                </ul>
+                <h3>🏭 Tipos Industriales</h3>
+                <ul>
+                    <li><strong>Película metálica:</strong> Precisión ±1% (instrumentación)</li>
+                    <li><strong>Alambre:</strong> Alta potencia hasta 500W (frenos)</li>
+                    <li><strong>Cemento:</strong> Potencia media hasta 20W</li>
+                    <li><strong>SMD:</strong> Miniaturización (PCBs industriales)</li>
+                </ul>
+                <h3>📐 Ley de Ohm</h3>
+                <p style="font-family:'Courier New';color:#00e676;background:rgba(0,230,118,0.1);padding:8px 15px;border-radius:8px;display:inline-block;">R = V / I | V = I × R | I = V / R</p>
+            </div>
+            <div class="comp-vis">
+                <svg width="320" height="260" viewBox="0 0 320 260">
+                    <rect x="40" y="70" width="240" height="55" rx="28" fill="#d4a574" stroke="#8b6914" stroke-width="2"/>
+                    <line x1="0" y1="97" x2="40" y2="97" stroke="#888" stroke-width="4"/>
+                    <line x1="280" y1="97" x2="320" y2="97" stroke="#888" stroke-width="4"/>
+                    <rect x="60" y="70" width="8" height="55" fill="#8B4513"/>
+                    <rect x="80" y="70" width="8" height="55" fill="#000"/>
+                    <rect x="100" y="70" width="8" height="55" fill="#ff0000"/>
+                    <rect x="140" y="70" width="8" height="55" fill="#FFD700"/>
+                    <rect x="180" y="70" width="8" height="55" fill="#C0C0C0"/>
+                    <text x="160" y="60" text-anchor="middle" fill="#00e676" font-size="13" font-weight="700">Resistencia de Carbono</text>
+                    <text x="160" y="150" text-anchor="middle" fill="#a0aec0" font-size="11">Anillos: Marrón(1) Negro(0) Rojo(×100) = 1000Ω</text>
+                    <text x="160" y="168" text-anchor="middle" fill="#a0aec0" font-size="11">Dorado = ±5% | Plateado = ±10%</text>
+                    <text x="160" y="200" text-anchor="middle" fill="#ffc107" font-size="13" font-weight="700">Símbolo Esquemático</text>
+                    <line x1="80" y1="230" x2="100" y2="230" stroke="#fff" stroke-width="2"/>
+                    <path d="M100,230 L110,215 L120,245 L130,215 L140,245 L150,215 L160,245 L170,215 L180,245 L190,215 L200,230 L220,230" fill="none" stroke="#fff" stroke-width="2"/>
+                    <line x1="220" y1="230" x2="240" y2="230" stroke="#fff" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: RESISTENCIAS VARIABLES -->
+    <div class="slide comp-slide slide-4">
+        <h2>2. RESISTENCIAS VARIABLES <span class="ind-tag">CONTROL</span></h2>
+        <div class="sym">Símbolo: RV | Unidad: Ohmio (Ω) | Componente PASIVO</div>
+        <div class="comp-layout">
+            <div class="comp-info">
+                <h3>📋 Definición</h3>
+                <p>Resistencias cuyo valor puede variar manualmente o automáticamente. Permiten ajustar corrientes, voltajes y señales en un circuito.</p>
+                <h3>🔧 Tipos y Funciones</h3>
+                <ul>
+                    <li><strong>Potenciómetro:</strong> Ajuste de velocidad en variadores, control de volumen</li>
+                    <li><strong>Reóstato:</strong> Control de corriente en motores (arranque suave)</li>
+                    <li><strong>Trim-pot:</strong> Calibración de sensores y circuitos de control</li>
+                    <li><strong>Resistencia deslizante:</strong> Control de posición (joysticks industriales)</li>
+                </ul>
+                <h3>🏭 Aplicaciones Industriales</h3>
+                <ul>
+                    <li>Control de velocidad de motores DC</li>
+                    <li>Ajuste de sensibilidad en sensores</li>
+                    <li>Calibración de instrumentos de medida</li>
+                    <li>Control de brillo en displays industriales</li>
+                    <li>Regulación de temperatura en hornos (termistores)</li>
+                    <li>Control de tensión en fuentes de alimentación</li>
+                </ul>
+                <h3>⚠️ Precaución</h3>
+                <p>Los potenciómetros disipan potencia como calor. En aplicaciones de alta corriente, usar <strong>reóstatos de alambre</strong> o <strong>variadores electrónicos</strong>.</p>
+            </div>
+            <div class="comp-vis">
+                <svg width="320" height="280" viewBox="0 0 320 280">
+                    <rect x="60" y="35" width="200" height="35" rx="5" fill="#4a4a4a" stroke="#888" stroke-width="2"/>
+                    <line x1="80" y1="52" x2="240" y2="52" stroke="#8B4513" stroke-width="7" stroke-linecap="round"/>
+                    <polygon points="160,75 168,92 152,92" fill="#ff5722"/>
+                    <line x1="160" y1="92" x2="160" y2="128" stroke="#ff5722" stroke-width="3"/>
+                    <text x="160" y="145" text-anchor="middle" fill="#00e676" font-size="11" font-weight="700">Cursor (Wiper)</text>
+                    <line x1="80" y1="72" x2="80" y2="100" stroke="#888" stroke-width="3"/>
+                    <text x="80" y="115" text-anchor="middle" fill="#a0aec0" font-size="10">A</text>
+                    <line x1="160" y1="128" x2="160" y2="156" stroke="#ff5722" stroke-width="3"/>
+                    <text x="160" y="170" text-anchor="middle" fill="#a0aec0" font-size="10">W</text>
+                    <line x1="240" y1="72" x2="240" y2="100" stroke="#888" stroke-width="3"/>
+                    <text x="240" y="115" text-anchor="middle" fill="#a0aec0" font-size="10">B</text>
+                    <text x="160" y="200" text-anchor="middle" fill="#ffc107" font-size="13" font-weight="700">Símbolo Esquemático</text>
+                    <rect x="120" y="220" width="80" height="25" fill="none" stroke="#fff" stroke-width="2" rx="3"/>
+                    <line x1="120" y1="232" x2="100" y2="232" stroke="#fff" stroke-width="2"/>
+                    <line x1="200" y1="232" x2="220" y2="232" stroke="#fff" stroke-width="2"/>
+                    <line x1="160" y1="220" x2="160" y2="202" stroke="#fff" stroke-width="2"/>
+                    <line x1="160" y1="202" x2="168" y2="210" stroke="#fff" stroke-width="2"/>
+                    <polygon points="168,210 172,206 176,214" fill="#fff"/>
+                    <text x="160" y="265" text-anchor="middle" fill="#a0aec0" font-size="10">RAB = Rmax | RAW + RWB = RAB</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: INTERRUPTORES -->
+    <div class="slide comp-slide slide-5">
+        <h2>3. INTERRUPTORES, CONMUTADORES Y PULSADORES <span class="ind-tag">CONTROL</span></h2>
+        <div class="sym">Símbolo: S, SW | Componentes de CONTROL</div>
+        <div class="comp-layout">
+            <div class="comp-info">
+                <h3>📋 Definición</h3>
+                <p>Dispositivos mecánicos o electrónicos que abren o cierran un circuito eléctrico, controlando el flujo de corriente.</p>
+                <h3>🔧 Tipos y Funciones</h3>
+                <ul>
+                    <li><strong>Interruptor (Switch):</strong> Mantiene estado ON/OFF. Arranque/parada de máquinas</li>
+                    <li><strong>Conmutador:</strong> Conecta una entrada a varias salidas. Selector de modos</li>
+                    <li><strong>Pulsador (Push-button):</strong> Estado momentáneo. Emergencias, reset, marcha</li>
+                    <li><strong>Interruptor de límite:</strong> Detecta posición mecánica (puertas, bandas)</li>
+                    <li><strong>Interruptor térmico:</strong> Protección por temperatura en motores</li>
+                    <li><strong>Interruptor de flotador:</strong> Control de nivel en tanques</li>
+                </ul>
+                <h3>🏭 Aplicaciones Industriales</h3>
+                <ul>
+                    <li>Botoneras de arranque/parada en cuadros eléctricos</li>
+                    <li>Selector de marcha adelante/atrás en motores</li>
+                    <li>Pulsadores de emergencia (parada de seguridad)</li>
+                    <li>Interruptores de fin de carrera en CNC</li>
+                    <li>Microinterruptores en electroválvulas</li>
+                    <li>Conmutadores de velocidad en ventiladores</li>
+                </ul>
+                <h3>⚠️ Seguridad</h3>
+                <p>Los pulsadores de emergencia deben ser <strong>NC (Normalmente Cerrados)</strong> para que un corte de cable active la parada.</p>
+            </div>
+            <div class="comp-vis">
+                <svg width="340" height="300" viewBox="0 0 340 300">
+                    <text x="80" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">NA (Normalmente Abierto)</text>
+                    <circle cx="50" cy="45" r="4" fill="none" stroke="#fff" stroke-width="2"/>
+                    <circle cx="110" cy="45" r="4" fill="none" stroke="#fff" stroke-width="2"/>
+                    <line x1="50" y1="45" x2="105" y2="32" stroke="#fff" stroke-width="2"/>
+                    <text x="50" y="62" text-anchor="middle" fill="#a0aec0" font-size="9">OFF</text>
+                    <text x="250" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">NC (Normalmente Cerrado)</text>
+                    <circle cx="220" cy="45" r="4" fill="none" stroke="#fff" stroke-width="2"/>
+                    <circle cx="280" cy="45" r="4" fill="none" stroke="#fff" stroke-width="2"/>
+                    <line x1="220" y1="45" x2="275" y2="45" stroke="#fff" stroke-width="2"/>
+                    <text x="220" y="62" text-anchor="middle" fill="#a0aec0" font-size="9">ON</text>
+                    <text x="170" y="88" text-anchor="middle" fill="#ffc107" font-size="12" font-weight="700">Conmutador (SPDT)</text>
+                    <circle cx="80" cy="110" r="4" fill="none" stroke="#fff" stroke-width="2"/>
+                    <circle cx="170" cy="92" r="4" fill="none" stroke="#fff" stroke-width="2"/>
+                    <circle cx="170" cy="128" r="4" fill="none" stroke="#fff" stroke-width="2"/>
+                    <line x1="80" y1="110" x2="165" y2="98" stroke="#fff" stroke-width="2"/>
+                    <text x="80" y="130" text-anchor="middle" fill="#a0aec0" font-size="9">Común</text>
+                    <text x="200" y="95" fill="#a0aec0" font-size="9">A</text>
+                    <text x="200" y="132" fill="#a0aec0" font-size="9">B</text>
+                    <text x="170" y="158" text-anchor="middle" fill="#ffc107" font-size="12" font-weight="700">Pulsador NA</text>
+                    <rect x="120" y="170" width="35" height="25" rx="4" fill="#ff5722" stroke="#fff" stroke-width="2"/>
+                    <rect x="124" y="174" width="27" height="17" rx="3" fill="#ff8a65"/>
+                    <line x1="137" y1="195" x2="137" y2="212" stroke="#fff" stroke-width="2"/>
+                    <circle cx="137" cy="220" r="4" fill="none" stroke="#fff" stroke-width="2"/>
+                    <line x1="137" y1="220" x2="137" y2="238" stroke="#fff" stroke-width="2"/>
+                    <circle cx="137" cy="246" r="4" fill="none" stroke="#fff" stroke-width="2"/>
+                    <text x="170" y="210" fill="#a0aec0" font-size="9">Presiona → Cierra</text>
+                    <text x="170" y="224" fill="#a0aec0" font-size="9">Suelta → Abre</text>
+                    <text x="170" y="270" text-anchor="middle" fill="#8892b0" font-size="10">SPST = 1 polo 1 pos | SPDT = 1 polo 2 pos | DPDT = 2 polos 2 pos</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: FUSIBLES Y DISYUNTORES -->
+    <div class="slide comp-slide slide-6">
+        <h2>4. FUSIBLES Y DISYUNTORES <span class="ind-tag">PROTECCIÓN</span></h2>
+        <div class="sym">Símbolo: F, CB | Componentes de PROTECCIÓN</div>
+        <div class="comp-layout">
+            <div class="comp-info">
+                <h3>📋 Definición</h3>
+                <p>Dispositivos de protección que interrumpen el circuito cuando la corriente excede un valor seguro, evitando daños por sobrecarga o cortocircuito.</p>
+                <h3>🔧 FUSIBLES</h3>
+                <ul>
+                    <li><strong>Vidrio:</strong> Pequeños, para electrónica (hasta 10A)</li>
+                    <li><strong>Cerámico:</strong> Alta potencia, industrial (hasta 100A)</li>
+                    <li><strong>NH:</strong> Industrial pesado, seccionables (hasta 1250A)</li>
+                    <li><strong>Térmico:</strong> Protección de motores y transformadores</li>
+                    <li><strong>Rápido:</strong> Protección de semiconductores</li>
+                    <li><strong>Lento:</strong> Soporta picos de arranque</li>
+                </ul>
+                <h3>🔧 DISYUNTORES</h3>
+                <ul>
+                    <li><strong>Magnetotérmico:</strong> Protege sobrecarga (térmico) y cortocircuito (magnético)</li>
+                    <li><strong>Diferencial:</strong> Detecta fugas a tierra (protección persona)</li>
+                    <li><strong>Guardamotor:</strong> Protección integral de motores trifásicos</li>
+                    <li><strong>Caja moldeada:</strong> Alta capacidad (hasta 2500A)</li>
+                </ul>
+                <h3>🏭 Aplicaciones</h3>
+                <ul>
+                    <li>Cuadros eléctricos y tableros</li>
+                    <li>Motores contra sobrecarga</li>
+                    <li>Variadores de frecuencia (VFD)</li>
+                    <li>Transformadores</li>
+                    <li>Instalaciones fotovoltaicas</li>
+                </ul>
+            </div>
+            <div class="comp-vis">
+                <svg width="340" height="280" viewBox="0 0 340 280">
+                    <text x="100" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">Fusible</text>
+                    <rect x="40" y="32" width="120" height="22" rx="5" fill="#4a4a4a" stroke="#888" stroke-width="2"/>
+                    <rect x="50" y="36" width="100" height="14" fill="#C0C0C0"/>
+                    <line x1="20" y1="43" x2="40" y2="43" stroke="#888" stroke-width="3"/>
+                    <line x1="160" y1="43" x2="180" y2="43" stroke="#888" stroke-width="3"/>
+                    <text x="100" y="68" text-anchor="middle" fill="#a0aec0" font-size="10">Elemento fusible (se funde)</text>
+                    <text x="100" y="88" text-anchor="middle" fill="#ffc107" font-size="11" font-weight="700">Símbolo</text>
+                    <line x1="50" y1="105" x2="68" y2="105" stroke="#fff" stroke-width="2"/>
+                    <rect x="68" y="96" width="55" height="18" fill="none" stroke="#fff" stroke-width="2"/>
+                    <line x1="123" y1="105" x2="141" y2="105" stroke="#fff" stroke-width="2"/>
+                    <text x="95" y="128" text-anchor="middle" fill="#a0aec0" font-size="9">Irrompible (un solo uso)</text>
+                    <text x="250" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">Disyuntor</text>
+                    <rect x="210" y="32" width="90" height="52" rx="5" fill="#2a2a4a" stroke="#888" stroke-width="2"/>
+                    <rect x="218" y="40" width="74" height="36" rx="3" fill="#1a1a3a"/>
+                    <text x="255" y="60" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">ON</text>
+                    <text x="255" y="74" text-anchor="middle" fill="#a0aec0" font-size="9">I = 16A</text>
+                    <line x1="200" y1="58" x2="210" y2="58" stroke="#888" stroke-width="3"/>
+                    <line x1="300" y1="58" x2="310" y2="58" stroke="#888" stroke-width="3"/>
+                    <text x="250" y="100" text-anchor="middle" fill="#ffc107" font-size="11" font-weight="700">Símbolo</text>
+                    <line x1="210" y1="115" x2="228" y2="115" stroke="#fff" stroke-width="2"/>
+                    <rect x="228" y="106" width="55" height="18" fill="none" stroke="#fff" stroke-width="2"/>
+                    <line x1="245" y1="106" x2="253" y2="124" stroke="#fff" stroke-width="2"/>
+                    <line x1="283" y1="115" x2="300" y2="115" stroke="#fff" stroke-width="2"/>
+                    <text x="255" y="138" text-anchor="middle" fill="#a0aec0" font-size="9">Rearmable (reutilizable)</text>
+                    <text x="170" y="162" text-anchor="middle" fill="#ffc107" font-size="13" font-weight="700">Comparativa</text>
+                    <rect x="30" y="175" width="120" height="60" rx="10" fill="rgba(244,67,54,0.1)" stroke="#f44336" stroke-width="2"/>
+                    <text x="90" y="192" text-anchor="middle" fill="#f44336" font-size="11" font-weight="700">FUSIBLE</text>
+                    <text x="90" y="208" text-anchor="middle" fill="#e2e8f0" font-size="9">• Irrompible</text>
+                    <text x="90" y="220" text-anchor="middle" fill="#e2e8f0" font-size="9">• Barato</text>
+                    <text x="90" y="232" text-anchor="middle" fill="#e2e8f0" font-size="9">• Requiere cambio</text>
+                    <rect x="190" y="175" width="120" height="60" rx="10" fill="rgba(76,175,80,0.1)" stroke="#4caf50" stroke-width="2"/>
+                    <text x="250" y="192" text-anchor="middle" fill="#4caf50" font-size="11" font-weight="700">DISYUNTOR</text>
+                    <text x="250" y="208" text-anchor="middle" fill="#e2e8f0" font-size="9">• Rearmable</text>
+                    <text x="250" y="220" text-anchor="middle" fill="#e2e8f0" font-size="9">• Más caro</text>
+                    <text x="250" y="232" text-anchor="middle" fill="#e2e8f0" font-size="9">• Sin repuestos</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: RELÉ -->
+    <div class="slide comp-slide slide-7">
+        <h2>5. RELÉ <span class="ind-tag">ELECTROMECÁNICO</span></h2>
+        <div class="sym">Símbolo: K, RL | Componente de CONTROL</div>
+        <div class="comp-layout">
+            <div class="comp-info">
+                <h3>📋 Definición</h3>
+                <p>Dispositivo electromecánico que utiliza una bobina electromagnética para accionar uno o varios contactos. Permite controlar un circuito de alta potencia con una señal de baja potencia.</p>
+                <h3>🔧 Partes del Relé</h3>
+                <ul>
+                    <li><strong>Bobina:</strong> Electromagneto (V = 5V, 12V, 24V, 230V)</li>
+                    <li><strong>Núcleo ferromagnético:</strong> Concentra el campo magnético</li>
+                    <li><strong>Armadura:</strong> Pieza móvil atraída por el electromagneto</li>
+                    <li><strong>Contactos:</strong> NA y NC</li>
+                    <li><strong>Resorte:</strong> Retorna la armadura al estado inicial</li>
+                </ul>
+                <h3>🏭 Tipos y Aplicaciones</h3>
+                <ul>
+                    <li><strong>Potencia:</strong> Control de motores, calentadores, lámparas (hasta 30A)</li>
+                    <li><strong>Temporizador:</strong> Secuencias de arranque, retardos</li>
+                    <li><strong>Estado sólido (SSR):</strong> Sin partes móviles, silencioso, vida útil larga</li>
+                    <li><strong>Sobrecarga:</strong> Protección de motores (guardamotores)</li>
+                    <li><strong>Enclavamiento:</strong> Mantiene estado sin energía (memoria)</li>
+                    <li><strong>Nivel:</strong> Control de bombas en depósitos</li>
+                </ul>
+                <h3>📐 Ventajas vs SSR</h3>
+                <p>Relé electromecánico: Aislamiento completo, baja caída de tensión, barato. SSR: Sin desgaste, silencioso, switching rápido, sin chispas.</p>
+            </div>
+            <div class="comp-vis">
+                <svg width="340" height="300" viewBox="0 0 340 300">
+                    <rect x="50" y="25" width="240" height="110" rx="10" fill="#4a4a4a" stroke="#888" stroke-width="2"/>
+                    <text x="170" y="45" text-anchor="middle" fill="#00e676" font-size="13" font-weight="700">RELÉ ELECTROMECÁNICO</text>
+                    <rect x="70" y="55" width="55" height="42" rx="5" fill="#8B4513" stroke="#fff" stroke-width="1"/>
+                    <line x1="78" y1="60" x2="78" y2="92" stroke="#FFD700" stroke-width="2"/>
+                    <line x1="88" y1="60" x2="88" y2="92" stroke="#FFD700" stroke-width="2"/>
+                    <line x1="98" y1="60" x2="98" y2="92" stroke="#FFD700" stroke-width="2"/>
+                    <line x1="108" y1="60" x2="108" y2="92" stroke="#FFD700" stroke-width="2"/>
+                    <text x="97" y="108" text-anchor="middle" fill="#a0aec0" font-size="9">Bobina</text>
+                    <line x1="200" y1="58" x2="200" y2="72" stroke="#fff" stroke-width="2"/>
+                    <line x1="200" y1="72" x2="218" y2="72" stroke="#fff" stroke-width="2"/>
+                    <line x1="218" y1="58" x2="218" y2="72" stroke="#fff" stroke-width="2"/>
+                    <text x="209" y="85" text-anchor="middle" fill="#f44336" font-size="9">NC</text>
+                    <line x1="200" y1="92" x2="200" y2="106" stroke="#fff" stroke-width="2"/>
+                    <line x1="200" y1="106" x2="218" y2="106" stroke="#fff" stroke-width="2"/>
+                    <line x1="218" y1="92" x2="218" y2="106" stroke="#fff" stroke-width="2"/>
+                    <text x="209" y="120" text-anchor="middle" fill="#4caf50" font-size="9">NA</text>
+                    <line x1="162" y1="72" x2="195" y2="72" stroke="#ff5722" stroke-width="3"/>
+                    <line x1="162" y1="106" x2="195" y2="106" stroke="#ff5722" stroke-width="3"/>
+                    <line x1="162" y1="72" x2="162" y2="106" stroke="#ff5722" stroke-width="3"/>
+                    <text x="152" y="92" text-anchor="end" fill="#ff5722" font-size="9">Armadura</text>
+                    <line x1="60" y1="135" x2="60" y2="152" stroke="#888" stroke-width="3"/>
+                    <text x="60" y="165" text-anchor="middle" fill="#a0aec0" font-size="9">A1</text>
+                    <line x1="135" y1="135" x2="135" y2="152" stroke="#888" stroke-width="3"/>
+                    <text x="135" y="165" text-anchor="middle" fill="#a0aec0" font-size="9">A2</text>
+                    <line x1="200" y1="135" x2="200" y2="152" stroke="#888" stroke-width="3"/>
+                    <text x="200" y="165" text-anchor="middle" fill="#a0aec0" font-size="9">COM</text>
+                    <line x1="218" y1="135" x2="218" y2="152" stroke="#888" stroke-width="3"/>
+                    <text x="218" y="165" text-anchor="middle" fill="#a0aec0" font-size="9">NC/NA</text>
+                    <text x="170" y="185" text-anchor="middle" fill="#ffc107" font-size="12" font-weight="700">Símbolo Esquemático</text>
+                    <rect x="70" y="200" width="38" height="25" fill="none" stroke="#fff" stroke-width="2" rx="3"/>
+                    <line x1="70" y1="212" x2="52" y2="212" stroke="#fff" stroke-width="2"/>
+                    <line x1="108" y1="212" x2="126" y2="212" stroke="#fff" stroke-width="2"/>
+                    <text x="89" y="240" text-anchor="middle" fill="#a0aec0" font-size="9">Bobina</text>
+                    <line x1="200" y1="205" x2="200" y2="212" stroke="#fff" stroke-width="2"/>
+                    <line x1="200" y1="212" x2="216" y2="212" stroke="#fff" stroke-width="2"/>
+                    <line x1="216" y1="205" x2="216" y2="212" stroke="#fff" stroke-width="2"/>
+                    <line x1="200" y1="220" x2="200" y2="227" stroke="#fff" stroke-width="2"/>
+                    <line x1="200" y1="227" x2="216" y2="227" stroke="#fff" stroke-width="2"/>
+                    <line x1="216" y1="220" x2="216" y2="227" stroke="#fff" stroke-width="2"/>
+                    <text x="208" y="240" text-anchor="middle" fill="#a0aec0" font-size="9">Contactos</text>
+                    <text x="170" y="260" text-anchor="middle" fill="#8892b0" font-size="10">A1-A2 = Alimentación bobina | COM-NC-NA = Circuito de potencia</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: CONDENSADOR -->
+    <div class="slide comp-slide slide-8">
+        <h2>6. CONDENSADOR <span class="ind-tag">ALMACENAMIENTO</span></h2>
+        <div class="sym">Símbolo: C | Unidad: Faradio (F) | Componente PASIVO</div>
+        <div class="comp-layout">
+            <div class="comp-info">
+                <h3>📋 Definición</h3>
+                <p>Componente que almacena energía eléctrica en un campo electrostático entre dos placas conductoras separadas por un dieléctrico. Bloquea corriente continua (DC) y permite paso de corriente alterna (AC).</p>
+                <h3>🔧 Funciones en Electromecánica</h3>
+                <ul>
+                    <li><strong>Filtrado:</strong> Elimina rizado en fuentes de alimentación (rectificadores)</li>
+                    <li><strong>Acoplamiento/Desacoplamiento:</strong> Pasa señales AC, bloquea DC</li>
+                    <li><strong>Arranque de motores monofásicos:</strong> Condensador de arranque (desfase 90°)</li>
+                    <li><strong>Corrección del factor de potencia:</strong> Banco de condensadores en industria</li>
+                    <li><strong>Almacenamiento de energía:</strong> UPS, sistemas de respaldo</li>
+                    <li><strong>Supresión de ruido:</strong> Filtros EMI en variadores de frecuencia</li>
+                </ul>
+                <h3>🏭 Tipos Industriales</h3>
+                <ul>
+                    <li><strong>Electrolíticos:</strong> Alta capacidad (µF a mF), polarizados, fuentes</li>
+                    <li><strong>Cerámicos:</strong> No polarizados, alta frecuencia, filtros</li>
+                    <li><strong>Película:</strong> Estabilidad, precisión, filtros de audio</li>
+                    <li><strong>Tantalio:</strong> Compactos, baja ESR, electrónica industrial</li>
+                    <li><strong>Supercondensadores:</strong> Muy alta capacidad, almacenamiento</li>
+                </ul>
+                <h3>📐 Fórmulas</h3>
+                <p style="font-family:'Courier New';color:#00e676;background:rgba(0,230,118,0.1);padding:8px 15px;border-radius:8px;display:inline-block;">C = Q / V | XC = 1 / (2πfC) | E = ½CV²</p>
+            </div>
+            <div class="comp-vis">
+                <svg width="340" height="280" viewBox="0 0 340 280">
+                    <text x="100" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">Electrolítico</text>
+                    <rect x="50" y="32" width="100" height="52" rx="5" fill="#1a237e" stroke="#888" stroke-width="2"/>
+                    <rect x="55" y="37" width="90" height="42" rx="3" fill="#0d47a1"/>
+                    <text x="100" y="50" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">1000µF</text>
+                    <text x="100" y="62" text-anchor="middle" fill="#fff" font-size="8">25V</text>
+                    <text x="100" y="74" text-anchor="middle" fill="#ff5722" font-size="9">➖ Polarizado</text>
+                    <line x1="80" y1="84" x2="80" y2="98" stroke="#888" stroke-width="3"/>
+                    <line x1="120" y1="84" x2="120" y2="98" stroke="#888" stroke-width="3"/>
+                    <text x="250" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">Cerámico</text>
+                    <ellipse cx="250" cy="58" rx="32" ry="22" fill="#ff8f00" stroke="#888" stroke-width="2"/>
+                    <text x="250" y="62" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">104</text>
+                    <line x1="200" y1="58" x2="218" y2="58" stroke="#888" stroke-width="3"/>
+                    <line x1="282" y1="58" x2="300" y2="58" stroke="#888" stroke-width="3"/>
+                    <text x="250" y="90" text-anchor="middle" fill="#a0aec0" font-size="9">No polarizado</text>
+                    <text x="170" y="115" text-anchor="middle" fill="#ffc107" font-size="13" font-weight="700">Símbolo Esquemático</text>
+                    <line x1="80" y1="140" x2="80" y2="178" stroke="#fff" stroke-width="2"/>
+                    <line x1="70" y1="140" x2="90" y2="140" stroke="#fff" stroke-width="3"/>
+                    <line x1="70" y1="178" x2="90" y2="178" stroke="#fff" stroke-width="3"/>
+                    <line x1="80" y1="178" x2="80" y2="215" stroke="#fff" stroke-width="2"/>
+                    <text x="80" y="228" text-anchor="middle" fill="#a0aec0" font-size="9">No polarizado</text>
+                    <line x1="220" y1="140" x2="220" y2="178" stroke="#fff" stroke-width="2"/>
+                    <line x1="210" y1="140" x2="230" y2="140" stroke="#fff" stroke-width="3"/>
+                    <line x1="210" y1="178" x2="230" y2="178" stroke="#fff" stroke-width="3"/>
+                    <line x1="220" y1="178" x2="220" y2="215" stroke="#fff" stroke-width="2"/>
+                    <text x="220" y="228" text-anchor="middle" fill="#a0aec0" font-size="9">Polarizado (+)</text>
+                    <text x="235" y="155" fill="#ff5722" font-size="14" font-weight="700">+</text>
+                    <text x="170" y="250" text-anchor="middle" fill="#00e676" font-size="11" font-weight="700">⚡ Motor monofásico con condensador de arranque</text>
+                    <text x="170" y="265" text-anchor="middle" fill="#a0aec0" font-size="9">Desfase de 90° → Campo giratorio → Par de arranque</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: BOBINA -->
+    <div class="slide comp-slide slide-9">
+        <h2>7. BOBINA / INDUCTOR <span class="ind-tag">ELECTROMAGNETISMO</span></h2>
+        <div class="sym">Símbolo: L | Unidad: Henrio (H) | Componente PASIVO</div>
+        <div class="comp-layout">
+            <div class="comp-info">
+                <h3>📋 Definición</h3>
+                <p>Componente formado por un conductor enrollado en espiras que almacena energía en un campo magnético. Permite paso de DC y se opone a cambios de AC.</p>
+                <h3>🔧 Funciones en Electromecánica</h3>
+                <ul>
+                    <li><strong>Almacenamiento de energía:</strong> Fuentes switching, convertidores DC-DC</li>
+                    <li><strong>Filtrado:</strong> Filtros LC en variadores de frecuencia, fuentes</li>
+                    <li><strong>Electromagnetos:</strong> Válvulas solenoides, frenos electromagnéticos</li>
+                    <li><strong>Transformadores:</strong> Cambio de nivel de voltaje, aislamiento galvánico</li>
+                    <li><strong>Bobinas de choque:</strong> Supresión de armónicos, filtros de línea</li>
+                    <li><strong>Contactores:</strong> Accionamiento electromagnético en cuadros</li>
+                </ul>
+                <h3>🏭 Tipos Industriales</h3>
+                <ul>
+                    <li><strong>Aire:</strong> Alta frecuencia, sintonización, RF</li>
+                    <li><strong>Ferrita:</strong> Alta permeabilidad, transformadores, filtros</li>
+                    <li><strong>Hierro:</strong> Electroimanes, relés, contactores, transformadores</li>
+                    <li><strong>Toroidal:</strong> Filtros de corriente, bajo ruido</li>
+                    <li><strong>Solenoides:</strong> Actuadores lineales, electroválvulas</li>
+                </ul>
+                <h3>📐 Fórmulas</h3>
+                <p style="font-family:'Courier New';color:#00e676;background:rgba(0,230,118,0.1);padding:8px 15px;border-radius:8px;display:inline-block;">XL = 2πfL | E = ½LI² | V = L(di/dt)</p>
+            </div>
+            <div class="comp-vis">
+                <svg width="340" height="280" viewBox="0 0 340 280">
+                    <text x="120" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">Bobina con Núcleo</text>
+                    <rect x="40" y="32" width="38" height="72" rx="5" fill="#5D4037" stroke="#888" stroke-width="2"/>
+                    <path d="M30,42 Q50,32 70,42 Q50,52 30,42" fill="none" stroke="#FFD700" stroke-width="3"/>
+                    <path d="M30,52 Q50,42 70,52 Q50,62 30,52" fill="none" stroke="#FFD700" stroke-width="3"/>
+                    <path d="M30,62 Q50,52 70,62 Q50,72 30,62" fill="none" stroke="#FFD700" stroke-width="3"/>
+                    <path d="M30,72 Q50,62 70,72 Q50,82 30,72" fill="none" stroke="#FFD700" stroke-width="3"/>
+                    <path d="M30,82 Q50,72 70,82 Q50,92 30,82" fill="none" stroke="#FFD700" stroke-width="3"/>
+                    <line x1="20" y1="62" x2="30" y2="62" stroke="#888" stroke-width="3"/>
+                    <line x1="70" y1="62" x2="80" y2="62" stroke="#888" stroke-width="3"/>
+                    <text x="120" y="65" fill="#a0aec0" font-size="10">Núcleo de hierro</text>
+                    <text x="120" y="78" fill="#a0aec0" font-size="10">(alta permeabilidad)</text>
+                    <text x="260" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">Solenoides</text>
+                    <rect x="220" y="32" width="78" height="45" rx="5" fill="#4a4a4a" stroke="#888" stroke-width="2"/>
+                    <line x1="234" y1="40" x2="234" y2="68" stroke="#FFD700" stroke-width="2"/>
+                    <line x1="244" y1="40" x2="244" y2="68" stroke="#FFD700" stroke-width="2"/>
+                    <line x1="254" y1="40" x2="254" y2="68" stroke="#FFD700" stroke-width="2"/>
+                    <line x1="264" y1="40" x2="264" y2="68" stroke="#FFD700" stroke-width="2"/>
+                    <line x1="274" y1="40" x2="274" y2="68" stroke="#FFD700" stroke-width="2"/>
+                    <line x1="284" y1="40" x2="284" y2="68" stroke="#FFD700" stroke-width="2"/>
+                    <text x="259" y="85" text-anchor="middle" fill="#a0aec0" font-size="9">Electroválvula</text>
+                    <text x="170" y="110" text-anchor="middle" fill="#ffc107" font-size="12" font-weight="700">Símbolo Esquemático</text>
+                    <path d="M50,140 Q70,130 90,140 Q70,150 50,140" fill="none" stroke="#fff" stroke-width="2"/>
+                    <path d="M50,150 Q70,140 90,150 Q70,160 50,150" fill="none" stroke="#fff" stroke-width="2"/>
+                    <path d="M50,160 Q70,150 90,160 Q70,170 50,160" fill="none" stroke="#fff" stroke-width="2"/>
+                    <path d="M50,170 Q70,160 90,170 Q70,180 50,170" fill="none" stroke="#fff" stroke-width="2"/>
+                    <line x1="40" y1="155" x2="50" y2="155" stroke="#fff" stroke-width="2"/>
+                    <line x1="90" y1="155" x2="100" y2="155" stroke="#fff" stroke-width="2"/>
+                    <text x="70" y="195" text-anchor="middle" fill="#a0aec0" font-size="9">Sin núcleo</text>
+                    <path d="M150,140 Q170,130 190,140 Q170,150 150,140" fill="none" stroke="#fff" stroke-width="2"/>
+                    <path d="M150,150 Q170,140 190,150 Q170,160 150,150" fill="none" stroke="#fff" stroke-width="2"/>
+                    <path d="M150,160 Q170,150 190,160 Q170,170 150,160" fill="none" stroke="#fff" stroke-width="2"/>
+                    <path d="M150,170 Q170,160 190,170 Q170,180 150,170" fill="none" stroke="#fff" stroke-width="2"/>
+                    <line x1="140" y1="155" x2="150" y2="155" stroke="#fff" stroke-width="2"/>
+                    <line x1="190" y1="155" x2="200" y2="155" stroke="#fff" stroke-width="2"/>
+                    <line x1="140" y1="182" x2="200" y2="182" stroke="#fff" stroke-width="2"/>
+                    <text x="170" y="195" text-anchor="middle" fill="#a0aec0" font-size="9">Con núcleo de hierro</text>
+                    <path d="M250,140 Q270,130 290,140 Q270,150 250,140" fill="none" stroke="#fff" stroke-width="2"/>
+                    <path d="M250,150 Q270,140 290,150 Q270,160 250,150" fill="none" stroke="#fff" stroke-width="2"/>
+                    <path d="M250,160 Q270,150 290,160 Q270,170 250,160" fill="none" stroke="#fff" stroke-width="2"/>
+                    <path d="M250,170 Q270,160 290,170 Q270,180 250,170" fill="none" stroke="#fff" stroke-width="2"/>
+                    <line x1="240" y1="155" x2="250" y2="155" stroke="#fff" stroke-width="2"/>
+                    <line x1="290" y1="155" x2="300" y2="155" stroke="#fff" stroke-width="2"/>
+                    <line x1="240" y1="182" x2="300" y2="182" stroke="#fff" stroke-width="2"/>
+                    <line x1="240" y1="187" x2="300" y2="187" stroke="#fff" stroke-width="2"/>
+                    <text x="270" y="200" text-anchor="middle" fill="#a0aec0" font-size="9">Transformador</text>
+                    <text x="170" y="225" text-anchor="middle" fill="#00e676" font-size="11" font-weight="700">⚡ Transformador trifásico industrial</text>
+                    <text x="170" y="240" text-anchor="middle" fill="#a0aec0" font-size="9">Convierte 20kV a 400V para alimentación de fábricas</text>
+                    <text x="170" y="255" text-anchor="middle" fill="#a0aec0" font-size="9">Aislamiento galvánico entre primario y secundario</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: DIODO -->
+    <div class="slide comp-slide slide-10">
+        <h2>8. DIODO <span class="ind-tag">RECTIFICACIÓN</span></h2>
+        <div class="sym">Símbolo: D | Componente ACTIVO (Semiconductor)</div>
+        <div class="comp-layout">
+            <div class="comp-info">
+                <h3>📋 Definición</h3>
+                <p>Dispositivo semiconductor de dos terminales (ánodo y cátodo) que permite el paso de corriente en un solo sentido (conducción unidireccional). Actúa como una válvula electrónica.</p>
+                <h3>🔧 Funciones en Electromecánica</h3>
+                <ul>
+                    <li><strong>Rectificación:</strong> Convertir AC a DC (puentes rectificadores, fuentes)</li>
+                    <li><strong>Protección de polaridad:</strong> Evitar conexión inversa en circuitos sensibles</li>
+                    <li><strong>Supresión de picos:</strong> Diodos de rueda libre (flyback) en bobinas de relés</li>
+                    <li><strong>Indicadores:</strong> LEDs para señalización de estado en cuadros eléctricos</li>
+                    <li><strong>Regulación:</strong> Diodos Zener para referencias de voltaje</li>
+                    <li><strong>Protección de variadores:</strong> Diodos de recuperación rápida en VFDs</li>
+                </ul>
+                <h3>🏭 Tipos Industriales</h3>
+                <ul>
+                    <li><strong>Rectificador:</strong> Puentes de diodos, fuentes (1N4007, etc.)</li>
+                    <li><strong>Zener:</strong> Regulación de voltaje, referencias (5.1V, 12V, 24V)</li>
+                    <li><strong>LED:</strong> Indicación visual, optoacopladores (aislamiento)</li>
+                    <li><strong>Schottky:</strong> Baja caída de tensión, alta velocidad (switching)</li>
+                    <li><strong>Varistor:</strong> Protección contra sobretensiones transitorias</li>
+                    <li><strong>Rueda libre:</strong> Protección de bobinas (1N5408, etc.)</li>
+                </ul>
+                <h3>⚠️ Importante</h3>
+                <p>Los diodos de rueda libre (flyback) son <strong>obligatorios</strong> en paralelo con bobinas de relés, solenoides y contactores para evitar picos de tensión destructivos al desconectar.</p>
+            </div>
+            <div class="comp-vis">
+                <svg width="340" height="280" viewBox="0 0 340 280">
+                    <text x="100" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">Diodo Rectificador</text>
+                    <rect x="50" y="32" width="55" height="32" rx="3" fill="#1a1a1a" stroke="#888" stroke-width="2"/>
+                    <text x="77" y="52" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">1N4007</text>
+                    <line x1="20" y1="48" x2="50" y2="48" stroke="#888" stroke-width="3"/>
+                    <line x1="105" y1="48" x2="135" y2="48" stroke="#888" stroke-width="3"/>
+                    <text x="30" y="65" fill="#a0aec0" font-size="9">Ánodo (+)</text>
+                    <text x="115" y="65" fill="#a0aec0" font-size="9">Cátodo (-)</text>
+                    <text x="250" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">LED</text>
+                    <ellipse cx="250" cy="48" rx="18" ry="22" fill="#ff0000" stroke="#888" stroke-width="2"/>
+                    <line x1="200" y1="48" x2="232" y2="48" stroke="#888" stroke-width="3"/>
+                    <line x1="268" y1="48" x2="300" y2="48" stroke="#888" stroke-width="3"/>
+                    <text x="250" y="80" text-anchor="middle" fill="#a0aec0" font-size="9">Emite luz al conducir</text>
+                    <text x="170" y="105" text-anchor="middle" fill="#ffc107" font-size="13" font-weight="700">Símbolo Esquemático</text>
+                    <line x1="80" y1="130" x2="80" y2="170" stroke="#fff" stroke-width="2"/>
+                    <polygon points="80,130 110,150 80,170" fill="none" stroke="#fff" stroke-width="2"/>
+                    <line x1="110" y1="130" x2="110" y2="170" stroke="#fff" stroke-width="2"/>
+                    <line x1="80" y1="150" x2="50" y2="150" stroke="#fff" stroke-width="2"/>
+                    <line x1="110" y1="150" x2="140" y2="150" stroke="#fff" stroke-width="2"/>
+                    <text x="50" y="165" fill="#a0aec0" font-size="9">Ánodo</text>
+                    <text x="140" y="165" fill="#a0aec0" font-size="9">Cátodo</text>
+                    <text x="95" y="185" text-anchor="middle" fill="#a0aec0" font-size="9">Conduce → | No conduce ←</text>
+                    <text x="170" y="210" text-anchor="middle" fill="#00e676" font-size="11" font-weight="700">⚡ Puente Rectificador (4 diodos)</text>
+                    <rect x="130" y="225" width="80" height="35" rx="5" fill="#4a4a4a" stroke="#888" stroke-width="2"/>
+                    <polygon points="150,232 165,242 150,252" fill="none" stroke="#fff" stroke-width="1.5"/>
+                    <line x1="165" y1="232" x2="165" y2="252" stroke="#fff" stroke-width="1.5"/>
+                    <polygon points="190,232 175,242 190,252" fill="none" stroke="#fff" stroke-width="1.5"/>
+                    <line x1="175" y1="232" x2="175" y2="252" stroke="#fff" stroke-width="1.5"/>
+                    <text x="170" y="270" text-anchor="middle" fill="#a0aec0" font-size="9">AC → DC | Fuente de alimentación industrial</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: TRANSISTOR -->
+    <div class="slide comp-slide slide-11">
+        <h2>9. TRANSISTOR <span class="ind-tag">AMPLIFICACIÓN</span></h2>
+        <div class="sym">Símbolo: Q, T | Componente ACTIVO (Semiconductor)</div>
+        <div class="comp-layout">
+            <div class="comp-info">
+                <h3>📋 Definición</h3>
+                <p>Dispositivo semiconductor de tres terminales (emisor, base, colector) que actúa como amplificador o interruptor electrónico. Permite controlar una corriente grande con una señal pequeña.</p>
+                <h3>🔧 Funciones en Electromecánica</h3>
+                <ul>
+                    <li><strong>Amplificación:</strong> Aumentar señales de sensores (termopares, PT100)</li>
+                    <li><strong>Conmutación:</strong> Controlar relés, solenoides, LEDs con señales de PLC</li>
+                    <li><strong>Regulación:</strong> Fuentes de alimentación lineales (reguladores 78xx, LM317)</li>
+                    <li><strong>Osciladores:</strong> Generadores de señales para variadores de frecuencia</li>
+                    <li><strong>Drivers:</strong> Control de motores paso a paso, servos</li>
+                    <li><strong>Optoacopladores:</strong> Aislamiento galvánico entre circuitos de control y potencia</li>
+                </ul>
+                <h3>🏭 Tipos Industriales</h3>
+                <ul>
+                    <li><strong>BJT (NPN/PNP):</strong> Amplificación, polarización, control de relés</li>
+                    <li><strong>MOSFET:</strong> Alta velocidad, baja resistencia, control de motores PWM</li>
+                    <li><strong>IGBT:</strong> Alta potencia, variadores de frecuencia (VFD), inversores</li>
+                    <li><strong>Darlington:</strong> Alta ganancia, drivers de relés, etapas de potencia</li>
+                    <li><strong>Optoacoplador:</strong> Aislamiento, protección de PLCs, control industrial</li>
+                </ul>
+                <h3>📐 Configuraciones</h3>
+                <p style="font-family:'Courier New';color:#00e676;background:rgba(0,230,118,0.1);padding:6px 12px;border-radius:6px;display:inline-block;font-size:0.85rem;">Emisor Común: Ganancia de voltaje y corriente | Colector Común: Seguidor de emisor | Base Común: Alta frecuencia</p>
+            </div>
+            <div class="comp-vis">
+                <svg width="340" height="280" viewBox="0 0 340 280">
+                    <text x="100" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">Transistor NPN (BJT)</text>
+                    <rect x="50" y="32" width="55" height="40" rx="3" fill="#1a1a1a" stroke="#888" stroke-width="2"/>
+                    <text x="77" y="55" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">2N2222</text>
+                    <line x1="20" y1="40" x2="50" y2="40" stroke="#888" stroke-width="3"/>
+                    <line x1="20" y1="65" x2="50" y2="65" stroke="#888" stroke-width="3"/>
+                    <line x1="105" y1="52" x2="135" y2="52" stroke="#888" stroke-width="3"/>
+                    <text x="30" y="35" fill="#a0aec0" font-size="9">C (Colector)</text>
+                    <text x="30" y="78" fill="#a0aec0" font-size="9">E (Emisor)</text>
+                    <text x="115" y="45" fill="#a0aec0" font-size="9">B (Base)</text>
+                    <text x="250" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">MOSFET</text>
+                    <rect x="220" y="32" width="55" height="40" rx="3" fill="#1a1a1a" stroke="#888" stroke-width="2"/>
+                    <text x="247" y="55" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">IRF540</text>
+                    <line x1="200" y1="40" x2="220" y2="40" stroke="#888" stroke-width="3"/>
+                    <line x1="200" y1="65" x2="220" y2="65" stroke="#888" stroke-width="3"/>
+                    <line x1="275" y1="52" x2="300" y2="52" stroke="#888" stroke-width="3"/>
+                    <text x="210" y="35" fill="#a0aec0" font-size="9">D (Drenaje)</text>
+                    <text x="210" y="78" fill="#a0aec0" font-size="9">S (Fuente)</text>
+                    <text x="285" y="45" fill="#a0aec0" font-size="9">G (Puerta)</text>
+                    <text x="170" y="100" text-anchor="middle" fill="#ffc107" font-size="13" font-weight="700">Símbolo Esquemático NPN</text>
+                    <line x1="80" y1="125" x2="80" y2="175" stroke="#fff" stroke-width="2"/>
+                    <line x1="80" y1="140" x2="120" y2="140" stroke="#fff" stroke-width="2"/>
+                    <line x1="80" y1="160" x2="120" y2="160" stroke="#fff" stroke-width="2"/>
+                    <line x1="120" y1="130" x2="120" y2="170" stroke="#fff" stroke-width="2"/>
+                    <line x1="120" y1="150" x2="150" y2="150" stroke="#fff" stroke-width="2"/>
+                    <polygon points="115,145 125,150 115,155" fill="#fff"/>
+                    <text x="60" y="135" fill="#a0aec0" font-size="9">C</text>
+                    <text x="60" y="168" fill="#a0aec0" font-size="9">E</text>
+                    <text x="155" y="145" fill="#a0aec0" font-size="9">B</text>
+                    <text x="170" y="195" text-anchor="middle" fill="#00e676" font-size="11" font-weight="700">⚡ IGBT en variador de frecuencia (VFD)</text>
+                    <text x="170" y="210" text-anchor="middle" fill="#a0aec0" font-size="9">Control de velocidad de motores trifásicos</text>
+                    <text x="170" y="225" text-anchor="middle" fill="#a0aec0" font-size="9">PWM (Modulación por ancho de pulso)</text>
+                    <text x="170" y="245" text-anchor="middle" fill="#00bcd4" font-size="10" font-weight="700">Ic = β × Ib | Vce(sat) ≈ 0.2V</text>
+                    <text x="170" y="260" text-anchor="middle" fill="#a0aec0" font-size="9">β (hFE) = Ganancia de corriente (20 a 300)</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: TIRISTOR -->
+    <div class="slide comp-slide slide-12">
+        <h2>10. TIRISTOR (SCR) <span class="ind-tag">POTENCIA</span></h2>
+        <div class="sym">Símbolo: Th, SCR | Componente ACTIVO (Semiconductor)</div>
+        <div class="comp-layout">
+            <div class="comp-info">
+                <h3>📋 Definición</h3>
+                <p>Dispositivo semiconductor de cuatro capas (PNPN) con tres terminales: ánodo (A), cátodo (K) y puerta (G). Actúa como un interruptor controlado: permanece apagado hasta recibir un pulso en la puerta, y luego conduce hasta que la corriente cae por debajo del valor de mantenimiento.</p>
+                <h3>🔧 Funciones en Electromecánica</h3>
+                <ul>
+                    <li><strong>Control de potencia:</strong> Regulación de velocidad en motores DC (rectificadores controlados)</li>
+                    <li><strong>Control de temperatura:</strong> Regulación de hornos industriales (control de fase)</li>
+                    <li><strong>Arranque suave:</strong> Control progresivo de tensión en motores</li>
+                    <li><strong>Conmutación estática:</strong> Reemplazo de contactores en alta frecuencia</li>
+                    <li><strong>Reguladores de luz:</strong> Control de iluminación industrial</li>
+                    <li><strong>Protección contra sobretensiones:</strong> Crowbar circuits</li>
+                </ul>
+                <h3>🏭 Tipos de Tiristores</h3>
+                <ul>
+                    <li><strong>SCR (Rectificador Controlado de Silicio):</strong> Control de fase AC, rectificadores</li>
+                    <li><strong>TRIAC:</strong> Conmutación en AC bidireccional (reguladores de luz, velocidad)</li>
+                    <li><strong>DIAC:</strong> Disparo de TRIACs, osciladores</li>
+                    <li><strong>GTO (Gate Turn-Off):</strong> Apagado por puerta, inversores</li>
+                    <li><strong>IGCT:</strong> Alta potencia, convertidores de frecuencia</li>
+                </ul>
+                <h3>⚠️ Características Clave</h3>
+                <p>El tiristor solo se apaga cuando la corriente por el ánodo cae por debajo del valor de mantenimiento (IH). En AC se apaga naturalmente en cada cruce por cero. En DC requiere circuito de conmutación forzada.</p>
+            </div>
+            <div class="comp-vis">
+                <svg width="340" height="300" viewBox="0 0 340 300">
+                    <text x="100" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">Tiristor SCR</text>
+                    <rect x="50" y="32" width="55" height="40" rx="3" fill="#1a1a1a" stroke="#888" stroke-width="2"/>
+                    <text x="77" y="55" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">BT151</text>
+                    <line x1="20" y1="40" x2="50" y2="40" stroke="#888" stroke-width="3"/>
+                    <line x1="20" y1="65" x2="50" y2="65" stroke="#888" stroke-width="3"/>
+                    <line x1="77" y1="72" x2="77" y2="95" stroke="#888" stroke-width="3"/>
+                    <text x="30" y="35" fill="#a0aec0" font-size="9">A (Ánodo)</text>
+                    <text x="30" y="78" fill="#a0aec0" font-size="9">K (Cátodo)</text>
+                    <text x="95" y="85" fill="#a0aec0" font-size="9">G (Puerta)</text>
+                    <text x="250" y="22" text-anchor="middle" fill="#00e676" font-size="12" font-weight="700">TRIAC</text>
+                    <rect x="220" y="32" width="55" height="40" rx="3" fill="#1a1a1a" stroke="#888" stroke-width="2"/>
+                    <text x="247" y="55" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">BTA12</text>
+                    <line x1="200" y1="40" x2="220" y2="40" stroke="#888" stroke-width="3"/>
+                    <line x1="200" y1="65" x2="220" y2="65" stroke="#888" stroke-width="3"/>
+                    <line x1="247" y1="72" x2="247" y2="95" stroke="#888" stroke-width="3"/>
+                    <text x="210" y="35" fill="#a0aec0" font-size="9">T1</text>
+                    <text x="210" y="78" fill="#a0aec0" font-size="9">T2</text>
+                    <text x="265" y="85" fill="#a0aec0" font-size="9">G</text>
+                    <text x="170" y="115" text-anchor="middle" fill="#ffc107" font-size="13" font-weight="700">Símbolo Esquemático SCR</text>
+                    <line x1="80" y1="140" x2="80" y2="190" stroke="#fff" stroke-width="2"/>
+                    <polygon points="80,140 110,165 80,190" fill="none" stroke="#fff" stroke-width="2"/>
+                    <line x1="110" y1="140" x2="110" y2="190" stroke="#fff" stroke-width="2"/>
+                    <line x1="80" y1="165" x2="50" y2="165" stroke="#fff" stroke-width="2"/>
+                    <line x1="110" y1="165" x2="140" y2="165" stroke="#fff" stroke-width="2"/>
+                    <line x1="95" y1="190" x2="95" y2="210" stroke="#fff" stroke-width="2"/>
+                    <line x1="95" y1="210" x2="105" y2="200" stroke="#fff" stroke-width="2"/>
+                    <text x="55" y="158" fill="#a0aec0" font-size="9">A</text>
+                    <text x="145" y="158" fill="#a0aec0" font-size="9">K</text>
+                    <text x="115" y="205" fill="#a0aec0" font-size="9">G</text>
+                    <text x="170" y="230" text-anchor="middle" fill="#00e676" font-size="11" font-weight="700">⚡ Regulador de velocidad con TRIAC</text>
+                    <text x="170" y="245" text-anchor="middle" fill="#a0aec0" font-size="9">Control de fase → Variación de potencia en AC</text>
+                    <text x="170" y="260" text-anchor="middle" fill="#a0aec0" font-size="9">Aplicado a: motores universales, lámparas, calefactores</text>
+                    <text x="170" y="280" text-anchor="middle" fill="#00bcd4" font-size="10" font-weight="700">Pulso en G → Conduce | I < IH → Se apaga</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: TABLA COMPARATIVA -->
+    <div class="slide slide-13">
+        <h2 style="font-size:2.3rem;color:#00e676;margin-bottom:25px;">Resumen Comparativo de Componentes</h2>
+        <table class="comp-table">
+            <thead>
+                <tr>
+                    <th>Componente</th>
+                    <th>Tipo</th>
+                    <th>Símbolo</th>
+                    <th>Unidad</th>
+                    <th>Función Principal</th>
+                    <th>Aplicación Industrial</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="cname">Resistencia</td><td style="color:#4ade80;">Pasivo</td><td>R</td><td>Ω</td><td>Oponerse al paso de corriente</td><td>Frenos, divisores, protección</td></tr>
+                <tr><td class="cname">Res. Variable</td><td style="color:#4ade80;">Pasivo</td><td>RV</td><td>Ω</td><td>Ajustar corriente/voltaje</td><td>Control de velocidad, calibración</td></tr>
+                <tr><td class="cname">Condensador</td><td style="color:#4ade80;">Pasivo</td><td>C</td><td>F</td><td>Almacenar carga eléctrica</td><td>Filtrado, arranque motores, factor potencia</td></tr>
+                <tr><td class="cname">Bobina</td><td style="color:#4ade80;">Pasivo</td><td>L</td><td>H</td><td>Almacenar energía magnética</td><td>Transformadores, filtros, solenoides</td></tr>
+                <tr><td class="cname">Diodo</td><td style="color:#f87171;">Activo</td><td>D</td><td>—</td><td>Conducción unidireccional</td><td>Rectificación, protección, LEDs</td></tr>
+                <tr><td class="cname">Transistor</td><td style="color:#f87171;">Activo</td><td>Q, T</td><td>—</td><td>Amplificar / Conmutar</td><td>VFDs, drivers, reguladores, sensores</td></tr>
+                <tr><td class="cname">Tiristor</td><td style="color:#f87171;">Activo</td><td>Th, SCR</td><td>—</td><td>Interruptor controlado</td><td>Control de potencia, reguladores, hornos</td></tr>
+                <tr><td class="cname">Relé</td><td style="color:#38bdf8;">Control</td><td>K, RL</td><td>—</td><td>Conmutación electromecánica</td><td>Control de potencia, temporizadores, SSR</td></tr>
+                <tr><td class="cname">Interruptor</td><td style="color:#38bdf8;">Control</td><td>S, SW</td><td>—</td><td>Abrir/Cerrar circuito</td><td>Arranque/parada, emergencia, límite</td></tr>
+                <tr><td class="cname">Fusible/Disyuntor</td><td style="color:#ff8a65;">Protección</td><td>F, CB</td><td>A</td><td>Proteger contra sobrecarga</td><td>Cuadros eléctricos, motores, VFDs</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SLIDE 14: RESUMEN -->
+    <div class="slide slide-14">
+        <h2 style="font-size:2.3rem;color:#00e676;margin-bottom:25px;">Resumen por Categoría</h2>
+        <div class="sum-grid">
+            <div class="sum-card">
+                <h3>🔷 Pasivos (R, C, L)</h3>
+                <p>No generan energía. Solo consumen o almacenan. No requieren fuente externa.</p>
+                <p style="margin-top:8px;color:#00e676;font-size:0.85rem;">R = V/I | C = Q/V | XL = 2πfL</p>
+            </div>
+            <div class="sum-card">
+                <h3>🔶 Activos (D, Q, Th)</h3>
+                <p>Controlan el flujo de corriente. Pueden amplificar, rectificar o conmutar.</p>
+                <p style="margin-top:8px;color:#00e676;font-size:0.85rem;">Diodo: unidireccional | Transistor: Ic = β×Ib | Tiristor: pulso G</p>
+            </div>
+            <div class="sum-card">
+                <h3>⚙️ Control (S, K)</h3>
+                <p>Controlan el circuito (ON/OFF) o protegen contra sobrecargas.</p>
+                <p style="margin-top:8px;color:#00e676;font-size:0.85rem;">NA/NC/SPDT | Relé: bobina + contactos</p>
+            </div>
+            <div class="sum-card">
+                <h3>🛡️ Protección (F, CB)</h3>
+                <p>Interrumpen el circuito cuando la corriente excede un valor seguro.</p>
+                <p style="margin-top:8px;color:#00e676;font-size:0.85rem;">Fusible: irrompible | Disyuntor: rearmable</p>
+            </div>
+            <div class="sum-card">
+                <h3>⚡ Aplicación Clave</h3>
+                <p>En electromecánica industrial, todos estos componentes trabajan juntos en cuadros eléctricos, variadores de frecuencia, PLCs y sistemas de automatización.</p>
+            </div>
+            <div class="sum-card">
+                <h3>📐 Leyes Fundamentales</h3>
+                <p>Ohm: V = I×R | Potencia: P = V×I | Energía: E = P×t | Capacitancia: C = Q/V | Inductancia: V = L(di/dt)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 15: REFERENCIAS -->
+    <div class="slide slide-15">
+        <h2 style="font-size:2.3rem;color:#00e676;margin-bottom:25px;">Referencias y Recursos</h2>
+        <div style="text-align:left;max-width:700px;">
+            <ol style="font-size:0.95rem;color:#a0aec0;line-height:1.8;">
+                <li style="margin-bottom:10px;padding-left:10px;border-left:3px solid rgba(0,230,118,0.3);"><strong style="color:#ffc107;">JLCPCB</strong> — Guía de los 10 componentes electrónicos más utilizados (2026)</li>
+                <li style="margin-bottom:10px;padding-left:10px;border-left:3px solid rgba(0,230,118,0.3);"><strong style="color:#ffc107;">Electronic Board</strong> — Componentes electrónicos: Los más utilizados</li>
+                <li style="margin-bottom:10px;padding-left:10px;border-left:3px solid rgba(0,230,118,0.3);"><strong style="color:#ffc107;">Wikipedia</strong> — Relé, Tiristor, Condensador, Diodo</li>
+                <li style="margin-bottom:10px;padding-left:10px;border-left:3px solid rgba(0,230,118,0.3);"><strong style="color:#ffc107;">Electrónica Unicrom</strong> — Ley de Ohm y potencia eléctrica</li>
+                <li style="margin-bottom:10px;padding-left:10px;border-left:3px solid rgba(0,230,118,0.3);"><strong style="color:#ffc107;">Electrónica Embajadores</strong> — Interruptores, Conmutadores y Pulsadores</li>
+                <li style="margin-bottom:10px;padding-left:10px;border-left:3px solid rgba(0,230,118,0.3);"><strong style="color:#ffc107;">Electronics-Tutorials</strong> — Ohm's Law and Power in Electrical Circuits</li>
+            </ol>
+        </div>
+        <p style="margin-top:30px;font-size:1.3rem;color:#00e676;font-weight:700;">⚡ ¡Gracias por su atención!</p>
+        <p style="margin-top:10px;font-size:1rem;color:#8892b0;">Componentes Electrónicos para Electromecánica Industrial</p>
+    </div>
+</div>
+
+<div class="nav-controls">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">◀ Anterior</button>
+    <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">15</span></span>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente ▶</button>
+</div>
+
+<div class="kb-hint">Usa ← → o las flechas del teclado para navegar</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+document.getElementById('totalSlides').textContent = totalSlides;
+
+function updateSlide() {
+    slides.forEach((slide, index) => {
+        slide.classList.remove('active');
+        if (index === currentSlide) slide.classList.add('active');
+    });
+    document.getElementById('currentSlide').textContent = currentSlide + 1;
+    document.getElementById('prevBtn').disabled = currentSlide === 0;
+    document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+    const progress = ((currentSlide + 1) / totalSlides) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+}
+
+function changeSlide(direction) {
+    const newSlide = currentSlide + direction;
+    if (newSlide >= 0 && newSlide < totalSlides) {
+        currentSlide = newSlide;
+        updateSlide();
+    }
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); }
+    else if (e.key === 'Home') { e.preventDefault(); currentSlide = 0; updateSlide(); }
+    else if (e.key === 'End') { e.preventDefault(); currentSlide = totalSlides - 1; updateSlide(); }
+});
+
+let touchStartX = 0;
+document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) { diff > 0 ? changeSlide(1) : changeSlide(-1); }
+});
+
+updateSlide();
+</script>
+</body>
+</html>

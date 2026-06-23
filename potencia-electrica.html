@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potencia Eléctrica - P, V, I, R - Presentación</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0d1229 100%); color: #ffffff; overflow: hidden; height: 100vh; display: flex; justify-content: center; align-items: center; }
+.presentation-container { width: 100%; max-width: 1200px; height: 100vh; max-height: 700px; position: relative; display: flex; flex-direction: column; }
+.slide { display: none; width: 100%; height: 100%; padding: 45px 60px; animation: fadeIn 0.5s ease-in-out; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.slide.active { display: flex; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 20px rgba(255,87,34,0.3); } 50% { box-shadow: 0 0 40px rgba(255,87,34,0.6); } }
+
+.slide-1 { background: radial-gradient(circle at center, rgba(255,87,34,0.1) 0%, transparent 70%); }
+.slide-1 h1 { font-size: 4.2rem; font-weight: 800; background: linear-gradient(135deg, #ff5722, #ffc107); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 15px; }
+.slide-1 .subtitle { font-size: 1.6rem; color: #a0aec0; margin-bottom: 30px; }
+.slide-1 .formula-big { font-size: 3.5rem; color: #ffc107; font-weight: 900; letter-spacing: 8px; margin: 20px 0; text-shadow: 0 0 30px rgba(255,193,7,0.4); animation: pulse 2s infinite; }
+.slide-1 .author-info { font-size: 1.1rem; color: #8892b0; border-top: 2px solid rgba(255,87,34,0.3); padding-top: 20px; margin-top: 20px; }
+.watt-symbol { font-size: 7rem; color: rgba(255,87,34,0.15); position: absolute; right: 80px; top: 50%; transform: translateY(-50%); font-weight: 900; }
+
+.slide-2 h2 { font-size: 2.4rem; color: #ff5722; margin-bottom: 25px; }
+.definition-box { background: rgba(255,255,255,0.05); border-left: 5px solid #ff5722; padding: 25px 35px; border-radius: 0 15px 15px 0; max-width: 900px; font-size: 1.35rem; line-height: 1.8; color: #e2e8f0; margin-bottom: 25px; text-align: left; }
+.highlight { color: #ffc107; font-weight: 700; }
+.analogy-box { background: rgba(255,87,34,0.1); border: 2px solid rgba(255,87,34,0.3); border-radius: 15px; padding: 20px 30px; max-width: 800px; font-size: 1.1rem; color: #e2e8f0; text-align: left; }
+.analogy-box strong { color: #ff5722; }
+
+.slide-3 h2 { font-size: 2.4rem; color: #ff5722; margin-bottom: 35px; }
+.elements-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; max-width: 900px; }
+.element-card { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,87,34,0.3); border-radius: 20px; padding: 25px; transition: transform 0.3s, box-shadow 0.3s; }
+.element-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(255,87,34,0.2); }
+.element-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+.element-card h3 { font-size: 1.3rem; color: #ffc107; margin-bottom: 8px; }
+.element-card .symbol { font-size: 2.2rem; font-weight: 900; color: #fff; margin-bottom: 8px; }
+.element-card .unit { font-size: 1rem; color: #8892b0; }
+.element-card .desc { font-size: 0.9rem; color: #a0aec0; margin-top: 10px; line-height: 1.5; }
+
+.slide-4 h2 { font-size: 2.4rem; color: #ff5722; margin-bottom: 30px; }
+.formula-box { background: rgba(255,87,34,0.1); border: 3px solid #ff5722; border-radius: 25px; padding: 35px 50px; margin-bottom: 30px; animation: glow 2s infinite; }
+.formula-box .main-formula { font-size: 4rem; font-weight: 900; color: #ffc107; letter-spacing: 5px; }
+.formula-box .labels { font-size: 1.1rem; color: #a0aec0; margin-top: 15px; display: flex; justify-content: center; gap: 35px; }
+.derivation-box { background: rgba(255,255,255,0.03); border-radius: 15px; padding: 25px 35px; max-width: 800px; text-align: left; }
+.derivation-box h3 { color: #ffc107; margin-bottom: 15px; font-size: 1.2rem; }
+.derivation-box p { color: #e2e8f0; line-height: 1.8; font-size: 1.05rem; }
+.derivation-box .formula-step { background: rgba(255,193,7,0.1); padding: 10px 20px; border-radius: 10px; display: inline-block; margin: 5px 0; font-family: 'Courier New', monospace; font-size: 1.1rem; color: #ffc107; }
+
+.slide-5 h2 { font-size: 2.4rem; color: #ff5722; margin-bottom: 25px; }
+.triangle-container { display: flex; align-items: center; gap: 50px; }
+.triangle-visual { position: relative; width: 280px; height: 240px; }
+.triangle-explanation { text-align: left; max-width: 400px; }
+.triangle-explanation p { font-size: 1.1rem; color: #e2e8f0; line-height: 1.8; margin-bottom: 12px; }
+.triangle-explanation .tip { color: #ffc107; font-weight: 700; }
+
+.slide-6 h2 { font-size: 2.3rem; color: #ff5722; margin-bottom: 25px; }
+.relations-container { display: flex; gap: 40px; max-width: 1000px; }
+.relation-card { flex: 1; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,87,34,0.3); border-radius: 20px; padding: 30px; text-align: left; }
+.relation-card h3 { font-size: 1.3rem; color: #ffc107; margin-bottom: 20px; text-align: center; padding-bottom: 10px; border-bottom: 2px solid rgba(255,193,7,0.2); }
+.relation-card .formula-derivation { font-size: 1rem; color: #e2e8f0; line-height: 2; }
+.relation-card .formula-derivation .step { background: rgba(255,87,34,0.1); padding: 8px 15px; border-radius: 8px; display: block; margin: 8px 0; font-family: 'Courier New', monospace; color: #ffc107; }
+.relation-card .formula-derivation .arrow { color: #ff5722; font-weight: 700; text-align: center; display: block; margin: 5px 0; }
+.relation-card .final-formula { background: rgba(255,193,7,0.15); border: 2px solid #ffc107; padding: 15px; border-radius: 12px; text-align: center; margin-top: 15px; font-size: 1.4rem; font-weight: 900; color: #ffc107; }
+
+.slide-7 h2 { font-size: 2.3rem; color: #ff5722; margin-bottom: 20px; }
+.wheel-container { display: flex; align-items: center; gap: 40px; }
+.wheel-svg { width: 420px; height: 420px; }
+.wheel-explanation { text-align: left; max-width: 450px; }
+.wheel-explanation h3 { color: #ffc107; margin-bottom: 15px; font-size: 1.3rem; }
+.wheel-explanation p { font-size: 1rem; color: #e2e8f0; line-height: 1.8; margin-bottom: 15px; }
+.wheel-explanation .wheel-tip { background: rgba(255,193,7,0.1); border-left: 4px solid #ffc107; padding: 15px 20px; border-radius: 0 10px 10px 0; font-size: 0.95rem; color: #a0aec0; }
+
+.slide-8 h2 { font-size: 2.3rem; color: #ff5722; margin-bottom: 25px; }
+.formulas-table { width: 100%; max-width: 900px; border-collapse: collapse; font-size: 1.05rem; }
+.formulas-table th { background: rgba(255,87,34,0.2); color: #ffc107; padding: 15px; font-size: 1.1rem; }
+.formulas-table td { padding: 12px 15px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.formulas-table tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+.formulas-table .var-col { color: #ffc107; font-weight: 700; font-size: 1.2rem; }
+.formulas-table .formula-cell { font-family: 'Courier New', monospace; color: #4ade80; font-size: 1.1rem; }
+.formulas-table .when-use { font-size: 0.9rem; color: #a0aec0; text-align: left; padding-left: 20px; }
+
+.slide-9 h2 { font-size: 2.3rem; color: #ff5722; margin-bottom: 25px; }
+.examples-container { display: flex; flex-direction: column; gap: 18px; max-width: 950px; }
+.example-card { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,87,34,0.3); border-radius: 15px; padding: 22px 28px; text-align: left; }
+.example-card .ex-title { font-size: 1.15rem; color: #ffc107; font-weight: 700; margin-bottom: 8px; }
+.example-card .ex-text { font-size: 1rem; color: #e2e8f0; line-height: 1.6; }
+.example-card .ex-steps { margin-top: 10px; padding-left: 20px; }
+.example-card .ex-steps li { color: #a0aec0; font-size: 0.95rem; line-height: 1.8; font-family: 'Courier New', monospace; }
+.example-card .ex-result { font-size: 1.2rem; color: #4ade80; font-weight: 700; margin-top: 10px; background: rgba(74,222,128,0.1); padding: 10px 15px; border-radius: 10px; display: inline-block; }
+
+.slide-10 h2 { font-size: 2.3rem; color: #ff5722; margin-bottom: 25px; }
+.apps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1000px; }
+.app-card { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,87,34,0.2); border-radius: 15px; padding: 22px; text-align: left; transition: all 0.3s; }
+.app-card:hover { border-color: #ff5722; transform: translateY(-5px); }
+.app-card .app-icon { font-size: 2.2rem; margin-bottom: 10px; }
+.app-card h3 { font-size: 1.1rem; color: #ffc107; margin-bottom: 8px; }
+.app-card p { font-size: 0.9rem; color: #a0aec0; line-height: 1.5; }
+
+.slide-11 h2 { font-size: 2.3rem; color: #ff5722; margin-bottom: 25px; }
+.energy-container { display: flex; gap: 40px; max-width: 1000px; }
+.energy-card { flex: 1; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,87,34,0.3); border-radius: 20px; padding: 30px; text-align: left; }
+.energy-card h3 { font-size: 1.3rem; color: #ffc107; margin-bottom: 20px; text-align: center; }
+.energy-card p { font-size: 1rem; color: #e2e8f0; line-height: 1.8; margin-bottom: 15px; }
+.energy-card .formula-highlight { background: rgba(255,193,7,0.1); border: 2px solid #ffc107; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.3rem; font-weight: 900; color: #ffc107; font-family: 'Courier New', monospace; margin: 15px 0; }
+.energy-card .efficiency-bar { width: 100%; height: 20px; background: rgba(255,255,255,0.1); border-radius: 10px; margin: 15px 0; overflow: hidden; }
+.energy-card .efficiency-fill { height: 100%; background: linear-gradient(90deg, #ff5722, #ffc107); border-radius: 10px; transition: width 1s ease; }
+
+.slide-12 h2 { font-size: 2.3rem; color: #ff5722; margin-bottom: 30px; }
+.summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 900px; margin-bottom: 30px; }
+.summary-card { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,87,34,0.2); border-radius: 15px; padding: 20px; text-align: left; }
+.summary-card h3 { color: #ffc107; font-size: 1.1rem; margin-bottom: 10px; }
+.summary-card .sum-formula { font-family: 'Courier New', monospace; font-size: 1.2rem; color: #4ade80; font-weight: 700; }
+.summary-card .sum-desc { font-size: 0.9rem; color: #a0aec0; margin-top: 8px; }
+.final-wheel { font-size: 2.5rem; color: #ffc107; font-weight: 900; text-shadow: 0 0 30px rgba(255,193,7,0.3); animation: pulse 2s infinite; }
+
+.slide-13 h2 { font-size: 2.3rem; color: #ff5722; margin-bottom: 30px; }
+.refs-list { text-align: left; max-width: 700px; }
+.refs-list li { font-size: 1rem; color: #a0aec0; margin-bottom: 12px; line-height: 1.6; padding-left: 10px; border-left: 3px solid rgba(255,87,34,0.3); }
+.refs-list li strong { color: #ffc107; }
+.slide-13 .thanks { margin-top: 30px; font-size: 1.2rem; color: #8892b0; }
+
+.back-btn { position: fixed; top: 20px; left: 20px; background: rgba(255,87,34,0.2); border: 2px solid #ff5722; color: #ff5722; padding: 8px 20px; border-radius: 25px; text-decoration: none; font-size: 0.9rem; font-weight: 600; z-index: 2000; transition: all 0.3s; }
+.back-btn:hover { background: #ff5722; color: #fff; }
+
+.nav-controls { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; background: rgba(0,0,0,0.5); padding: 12px 25px; border-radius: 50px; backdrop-filter: blur(10px); z-index: 1000; }
+.nav-btn { background: rgba(255,87,34,0.2); border: 2px solid #ff5722; color: #ff5722; padding: 8px 20px; border-radius: 25px; cursor: pointer; font-size: 0.95rem; font-weight: 600; transition: all 0.3s; }
+.nav-btn:hover { background: #ff5722; color: #fff; }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.slide-counter { font-size: 1rem; color: #a0aec0; min-width: 70px; text-align: center; }
+.slide-counter span { color: #ff5722; font-weight: 700; }
+.progress-bar { position: fixed; bottom: 0; left: 0; height: 4px; background: linear-gradient(90deg, #ff5722, #ffc107); transition: width 0.3s; z-index: 1000; }
+.kb-hint { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+@media (max-width: 900px) {
+    .slide { padding: 25px 30px; }
+    .slide-1 h1 { font-size: 2.8rem; }
+    .elements-grid { grid-template-columns: 1fr; }
+    .relations-container, .energy-container, .wheel-container { flex-direction: column; }
+    .formula-box .main-formula { font-size: 2.5rem; }
+    .wheel-svg { width: 300px; height: 300px; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .apps-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a href="index.html" class="back-btn">← Volver al inicio</a>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="presentation-container">
+    <!-- Slide 1: Portada -->
+    <div class="slide slide-1 active">
+        <div class="watt-symbol">W</div>
+        <h1>POTENCIA ELÉCTRICA</h1>
+        <p class="subtitle">Relaciones entre P, V, I y R</p>
+        <div class="formula-big">P = V × I</div>
+        <div class="author-info">
+            <strong>James Watt</strong> (1736 – 1819)<br>
+            Ingeniero e inventor escocés — Unidad de potencia en su honor
+        </div>
+    </div>
+
+    <!-- Slide 2: Definición -->
+    <div class="slide slide-2">
+        <h2>¿Qué es la Potencia Eléctrica?</h2>
+        <div class="definition-box">
+            La <span class="highlight">potencia eléctrica (P)</span> es la <span class="highlight">rapidez</span> con la que se consume o transforma la <span class="highlight">energía eléctrica</span> en un circuito. Mide cuánta energía se utiliza por unidad de tiempo.
+        </div>
+        <div class="analogy-box">
+            <strong>💡 Analogía del agua:</strong> Si el voltaje es la presión del agua y la corriente es el flujo, la <strong>potencia</strong> sería la <strong>fuerza con la que el agua golpea una rueda de molino</strong> — depende tanto de la presión como del caudal.
+        </div>
+    </div>
+
+    <!-- Slide 3: Elementos -->
+    <div class="slide slide-3">
+        <h2>Los Cuatro Elementos Fundamentales</h2>
+        <div class="elements-grid">
+            <div class="element-card">
+                <div class="icon">⚡</div>
+                <div class="symbol">P</div>
+                <h3>Potencia</h3>
+                <p class="unit">Unidad: Vatios (W)</p>
+                <p class="desc">Rapidez de consumo de energía. 1W = 1J/s</p>
+            </div>
+            <div class="element-card">
+                <div class="icon">🔋</div>
+                <div class="symbol">V</div>
+                <h3>Voltaje</h3>
+                <p class="unit">Unidad: Voltios (V)</p>
+                <p class="desc">Diferencia de potencial que "empuja" los electrones</p>
+            </div>
+            <div class="element-card">
+                <div class="icon">🔌</div>
+                <div class="symbol">I</div>
+                <h3>Corriente</h3>
+                <p class="unit">Unidad: Amperios (A)</p>
+                <p class="desc">Cantidad de carga que fluye por unidad de tiempo</p>
+            </div>
+            <div class="element-card">
+                <div class="icon">🔧</div>
+                <div class="symbol">R</div>
+                <h3>Resistencia</h3>
+                <p class="unit">Unidad: Ohmios (Ω)</p>
+                <p class="desc">Oposición al flujo de corriente en un conductor</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Fórmula Principal -->
+    <div class="slide slide-4">
+        <h2>La Fórmula Fundamental de Potencia</h2>
+        <div class="formula-box">
+            <div class="main-formula">P = V × I</div>
+            <div class="labels">
+                <span>P = Potencia (W)</span>
+                <span>V = Voltaje (V)</span>
+                <span>I = Corriente (A)</span>
+            </div>
+        </div>
+        <div class="derivation-box">
+            <h3>🔬 ¿De dónde viene esta fórmula?</h3>
+            <p>La potencia es la <strong>energía por unidad de tiempo</strong>:</p>
+            <p class="formula-step">P = W / t</p>
+            <p>Y como el trabajo eléctrico W = V × Q (voltaje × carga), y la corriente I = Q / t:</p>
+            <p class="formula-step">P = V × (Q / t) = V × I</p>
+            <p style="margin-top:10px; color:#a0aec0;">Es decir: <strong>la potencia es el producto del voltaje por la corriente</strong>.</p>
+        </div>
+    </div>
+
+    <!-- Slide 5: Triángulo de Potencia -->
+    <div class="slide slide-5">
+        <h2>El Triángulo de Potencia</h2>
+        <div class="triangle-container">
+            <div class="triangle-visual">
+                <svg class="triangle-svg" viewBox="0 0 280 240">
+                    <polygon points="140,10 20,230 260,230" fill="rgba(255,87,34,0.15)" stroke="#ff5722" stroke-width="4"/>
+                    <line x1="140" y1="10" x2="140" y2="230" stroke="#ff5722" stroke-width="3"/>
+                    <line x1="20" y1="230" x2="260" y2="230" stroke="#ff5722" stroke-width="3"/>
+                    <text x="140" y="120" text-anchor="middle" fill="#ff5722" font-size="45" font-weight="900">P</text>
+                    <text x="80" y="200" text-anchor="middle" fill="#fff" font-size="40" font-weight="900">V</text>
+                    <text x="200" y="200" text-anchor="middle" fill="#fff" font-size="40" font-weight="900">I</text>
+                </svg>
+            </div>
+            <div class="triangle-explanation">
+                <p><span class="tip">💡 Truco:</span> Tapa la variable que buscas y la fórmula queda visible:</p>
+                <p>🔶 Tapa <strong>P</strong> → <strong style="color:#ffc107">V × I</strong></p>
+                <p>🔶 Tapa <strong>V</strong> → <strong style="color:#ffc107">P ÷ I</strong></p>
+                <p>🔶 Tapa <strong>I</strong> → <strong style="color:#ffc107">P ÷ V</strong></p>
+                <p style="margin-top:15px; color:#a0aec0; font-size:0.95rem;">Este triángulo funciona igual que el de Ohm, pero para potencia, voltaje y corriente.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Relaciones P-V-R y P-I-R -->
+    <div class="slide slide-6">
+        <h2>Relaciones Derivadas: P-V-R y P-I-R</h2>
+        <div class="relations-container">
+            <div class="relation-card">
+                <h3>🔷 P en función de V y R</h3>
+                <div class="formula-derivation">
+                    <span class="step">P = V × I</span>
+                    <span class="arrow">↓ (Sustituir I = V/R)</span>
+                    <span class="step">P = V × (V / R)</span>
+                    <span class="arrow">↓</span>
+                    <div class="final-formula">P = V² / R</div>
+                </div>
+                <p style="margin-top:15px; color:#a0aec0; font-size:0.9rem; text-align:center;">Útil cuando conoces <strong>V</strong> y <strong>R</strong>, pero no <strong>I</strong>.</p>
+            </div>
+            <div class="relation-card">
+                <h3>🔶 P en función de I y R</h3>
+                <div class="formula-derivation">
+                    <span class="step">P = V × I</span>
+                    <span class="arrow">↓ (Sustituir V = I×R)</span>
+                    <span class="step">P = (I × R) × I</span>
+                    <span class="arrow">↓</span>
+                    <div class="final-formula">P = I² × R</div>
+                </div>
+                <p style="margin-top:15px; color:#a0aec0; font-size:0.9rem; text-align:center;">Útil cuando conoces <strong>I</strong> y <strong>R</strong>, pero no <strong>V</strong>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Rueda de Fórmulas -->
+    <div class="slide slide-7">
+        <h2>La Rueda de Fórmulas (VRIP Wheel)</h2>
+        <div class="wheel-container">
+            <svg class="wheel-svg" viewBox="0 0 420 420">
+                <circle cx="210" cy="210" r="200" fill="none" stroke="rgba(255,87,34,0.3)" stroke-width="2"/>
+                <circle cx="210" cy="210" r="100" fill="none" stroke="rgba(255,87,34,0.3)" stroke-width="2"/>
+                <line x1="210" y1="10" x2="210" y2="410" stroke="rgba(255,87,34,0.3)" stroke-width="2"/>
+                <line x1="10" y1="210" x2="410" y2="210" stroke="rgba(255,87,34,0.3)" stroke-width="2"/>
+                <line x1="68" y1="68" x2="352" y2="352" stroke="rgba(255,87,34,0.3)" stroke-width="2"/>
+                <line x1="352" y1="68" x2="68" y2="352" stroke="rgba(255,87,34,0.3)" stroke-width="2"/>
+                <circle cx="155" cy="155" r="45" fill="rgba(255,87,34,0.2)" stroke="#ff5722" stroke-width="3"/>
+                <circle cx="265" cy="155" r="45" fill="rgba(255,193,7,0.2)" stroke="#ffc107" stroke-width="3"/>
+                <circle cx="155" cy="265" r="45" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="3"/>
+                <circle cx="265" cy="265" r="45" fill="rgba(74,222,128,0.2)" stroke="#4ade80" stroke-width="3"/>
+                <text x="155" y="165" text-anchor="middle" fill="#ff5722" font-size="28" font-weight="900">P</text>
+                <text x="155" y="180" text-anchor="middle" fill="#ff5722" font-size="10">Watts</text>
+                <text x="265" y="165" text-anchor="middle" fill="#ffc107" font-size="28" font-weight="900">V</text>
+                <text x="265" y="180" text-anchor="middle" fill="#ffc107" font-size="10">Volts</text>
+                <text x="155" y="275" text-anchor="middle" fill="#38bdf8" font-size="28" font-weight="900">I</text>
+                <text x="155" y="290" text-anchor="middle" fill="#38bdf8" font-size="10">Amps</text>
+                <text x="265" y="275" text-anchor="middle" fill="#4ade80" font-size="28" font-weight="900">R</text>
+                <text x="265" y="290" text-anchor="middle" fill="#4ade80" font-size="10">Ohms</text>
+                <text x="105" y="80" text-anchor="middle" fill="#ff8a65" font-size="14" font-weight="700">V × I</text>
+                <text x="55" y="130" text-anchor="middle" fill="#ff8a65" font-size="14" font-weight="700">I² × R</text>
+                <text x="55" y="180" text-anchor="middle" fill="#ff8a65" font-size="14" font-weight="700">V² / R</text>
+                <text x="315" y="80" text-anchor="middle" fill="#ffd54f" font-size="14" font-weight="700">I × R</text>
+                <text x="365" y="130" text-anchor="middle" fill="#ffd54f" font-size="14" font-weight="700">P / I</text>
+                <text x="365" y="180" text-anchor="middle" fill="#ffd54f" font-size="14" font-weight="700">√(P×R)</text>
+                <text x="105" y="340" text-anchor="middle" fill="#4fc3f7" font-size="14" font-weight="700">V / R</text>
+                <text x="55" y="290" text-anchor="middle" fill="#4fc3f7" font-size="14" font-weight="700">P / V</text>
+                <text x="55" y="240" text-anchor="middle" fill="#4fc3f7" font-size="14" font-weight="700">√(P/R)</text>
+                <text x="315" y="340" text-anchor="middle" fill="#81c784" font-size="14" font-weight="700">V / I</text>
+                <text x="365" y="290" text-anchor="middle" fill="#81c784" font-size="14" font-weight="700">P / I²</text>
+                <text x="365" y="240" text-anchor="middle" fill="#81c784" font-size="14" font-weight="700">V² / P</text>
+                <text x="210" y="30" text-anchor="middle" fill="#ff5722" font-size="16" font-weight="700">P = Power</text>
+                <text x="210" y="405" text-anchor="middle" fill="#38bdf8" font-size="16" font-weight="700">I = Current</text>
+                <text x="30" y="215" text-anchor="middle" fill="#4ade80" font-size="16" font-weight="700" transform="rotate(-90 30 215)">R = Resistance</text>
+                <text x="390" y="215" text-anchor="middle" fill="#ffc107" font-size="16" font-weight="700" transform="rotate(90 390 215)">V = Voltage</text>
+            </svg>
+            <div class="wheel-explanation">
+                <h3>🎯 Cómo usar la Rueda</h3>
+                <p>La <strong>Rueda de Fórmulas</strong> combina la <strong>Ley de Ohm</strong> y la <strong>fórmula de potencia</strong> en una sola herramienta visual.</p>
+                <p>Con solo <strong>dos valores conocidos</strong> de cualquier variable (P, V, I, R), puedes calcular las otras dos.</p>
+                <div class="wheel-tip">
+                    <strong>💡 Regla:</strong> Elige el círculo central de la variable que quieres encontrar. Las fórmulas en ese sector te dan el valor usando las otras variables.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Tabla Completa -->
+    <div class="slide slide-8">
+        <h2>Tabla Completa de Fórmulas</h2>
+        <table class="formulas-table">
+            <thead>
+                <tr>
+                    <th>Buscar</th>
+                    <th>Si conoces V e I</th>
+                    <th>Si conoces V y R</th>
+                    <th>Si conoces I y R</th>
+                    <th>Cuándo usar</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="var-col">P</td>
+                    <td class="formula-cell">P = V × I</td>
+                    <td class="formula-cell">P = V² / R</td>
+                    <td class="formula-cell">P = I² × R</td>
+                    <td class="when-use">Calcular potencia consumida</td>
+                </tr>
+                <tr>
+                    <td class="var-col">V</td>
+                    <td class="formula-cell">V = P / I</td>
+                    <td class="formula-cell">V = I × R</td>
+                    <td class="formula-cell">V = √(P × R)</td>
+                    <td class="when-use">Calcular voltaje necesario</td>
+                </tr>
+                <tr>
+                    <td class="var-col">I</td>
+                    <td class="formula-cell">I = P / V</td>
+                    <td class="formula-cell">I = V / R</td>
+                    <td class="formula-cell">I = √(P / R)</td>
+                    <td class="when-use">Calcular corriente que circula</td>
+                </tr>
+                <tr>
+                    <td class="var-col">R</td>
+                    <td class="formula-cell">R = P / I²</td>
+                    <td class="formula-cell">R = V² / P</td>
+                    <td class="formula-cell">R = V / I</td>
+                    <td class="when-use">Calcular resistencia necesaria</td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="margin-top:20px; color:#a0aec0; font-size:0.95rem;">📝 <strong>Nota:</strong> Todas estas fórmulas derivan de solo dos ecuaciones base: <strong style="color:#ffc107">P = V × I</strong> y <strong style="color:#ffc107">V = I × R</strong> (Ley de Ohm).</p>
+    </div>
+
+    <!-- Slide 9: Ejemplos -->
+    <div class="slide slide-9">
+        <h2>Ejemplos Prácticos</h2>
+        <div class="examples-container">
+            <div class="example-card">
+                <div class="ex-title">📐 Ejemplo 1: Calcular Potencia (P = V × I)</div>
+                <div class="ex-text">Una lámpara conectada a <strong>120 V</strong> consume <strong>0.5 A</strong>. ¿Qué potencia disipa?</div>
+                <ul class="ex-steps">
+                    <li>Datos: V = 120 V, I = 0.5 A</li>
+                    <li>P = V × I = 120 × 0.5</li>
+                </ul>
+                <div class="ex-result">P = 60 W</div>
+            </div>
+            <div class="example-card">
+                <div class="ex-title">📐 Ejemplo 2: Calcular Potencia con V y R (P = V² / R)</div>
+                <div class="ex-text">Un resistor de <strong>10 Ω</strong> tiene <strong>5 V</strong> a través de él. ¿Cuánta potencia disipa?</div>
+                <ul class="ex-steps">
+                    <li>Datos: V = 5 V, R = 10 Ω</li>
+                    <li>P = V² / R = 25 / 10</li>
+                </ul>
+                <div class="ex-result">P = 2.5 W</div>
+            </div>
+            <div class="example-card">
+                <div class="ex-title">📐 Ejemplo 3: Calcular Potencia con I y R (P = I² × R)</div>
+                <div class="ex-text">Por un resistor de <strong>4 Ω</strong> circulan <strong>3 A</strong>. ¿Qué potencia se disipa?</div>
+                <ul class="ex-steps">
+                    <li>Datos: I = 3 A, R = 4 Ω</li>
+                    <li>P = I² × R = 9 × 4</li>
+                </ul>
+                <div class="ex-result">P = 36 W</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Aplicaciones -->
+    <div class="slide slide-10">
+        <h2>Aplicaciones Prácticas</h2>
+        <div class="apps-grid">
+            <div class="app-card">
+                <div class="app-icon">💡</div>
+                <h3>Dimensionar LEDs</h3>
+                <p>Calcular la resistencia del resistor limitador para no quemar el LED.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">🔌</div>
+                <h3>Elegir Fusibles</h3>
+                <p>Calcular la corriente máxima para seleccionar el fusible correcto.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">🔋</div>
+                <h3>Fuentes de Alimentación</h3>
+                <p>Verificar que la fuente entrega suficiente potencia para el circuito.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">🌡️</div>
+                <h3>Diseño de Resistencias</h3>
+                <p>Calcular si un resistor puede disipar la potencia sin sobrecalentarse.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">🏠</div>
+                <h3>Factura Eléctrica</h3>
+                <p>Calcular el consumo de energía: E = P × t (kWh).</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">⚡</div>
+                <h3>Disipación de Calor</h3>
+                <p>En resistores puramente resistivos, toda la potencia se convierte en calor (Ley de Joule).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Energía y Rendimiento -->
+    <div class="slide slide-11">
+        <h2>Energía Eléctrica y Rendimiento</h2>
+        <div class="energy-container">
+            <div class="energy-card">
+                <h3>⚡ Energía Eléctrica (E)</h3>
+                <p>La <strong>energía</strong> es la potencia multiplicada por el tiempo:</p>
+                <div class="formula-highlight">E = P × t</div>
+                <p>Donde:</p>
+                <p>• <strong>E</strong> = Energía en Julios (J) o kWh</p>
+                <p>• <strong>P</strong> = Potencia en vatios (W) o kW</p>
+                <p>• <strong>t</strong> = Tiempo en segundos (s) o horas (h)</p>
+                <p style="margin-top:15px; color:#a0aec0; font-size:0.9rem;">💡 1 kWh = 3.6 × 10⁶ J = lo que consume un aparato de 1000W en 1 hora.</p>
+            </div>
+            <div class="energy-card">
+                <h3>📊 Rendimiento (η)</h3>
+                <p>El <strong>rendimiento</strong> es la relación entre la potencia útil y la potencia total:</p>
+                <div class="formula-highlight">η = (P útil / P total) × 100%</div>
+                <p>Ejemplo de rendimiento:</p>
+                <div class="efficiency-bar">
+                    <div class="efficiency-fill" style="width: 85%;"></div>
+                </div>
+                <p style="text-align:center; color:#4ade80; font-weight:700;">Rendimiento: 85%</p>
+                <p style="margin-top:10px; color:#a0aec0; font-size:0.9rem;">🔥 El 15% restante se pierde como calor (dispersión de energía).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Resumen -->
+    <div class="slide slide-12">
+        <h2>Resumen de Fórmulas</h2>
+        <div class="summary-grid">
+            <div class="summary-card">
+                <h3>🔷 Potencia básica</h3>
+                <div class="sum-formula">P = V × I</div>
+                <div class="sum-desc">Conoces V e I</div>
+            </div>
+            <div class="summary-card">
+                <h3>🔶 Potencia con V y R</h3>
+                <div class="sum-formula">P = V² / R</div>
+                <div class="sum-desc">No conoces I</div>
+            </div>
+            <div class="summary-card">
+                <h3>🔷 Potencia con I y R</h3>
+                <div class="sum-formula">P = I² × R</div>
+                <div class="sum-desc">No conoces V</div>
+            </div>
+            <div class="summary-card">
+                <h3>🔶 Energía consumida</h3>
+                <div class="sum-formula">E = P × t</div>
+                <div class="sum-desc">Unidad: kWh o J</div>
+            </div>
+            <div class="summary-card">
+                <h3>🔷 Ley de Ohm</h3>
+                <div class="sum-formula">V = I × R</div>
+                <div class="sum-desc">Relación V, I, R</div>
+            </div>
+            <div class="summary-card">
+                <h3>🔶 Rendimiento</h3>
+                <div class="sum-formula">η = P útil / P total</div>
+                <div class="sum-desc">Eficiencia del sistema</div>
+            </div>
+        </div>
+        <div class="final-wheel">P = V × I = V² / R = I² × R</div>
+    </div>
+
+    <!-- Slide 13: Referencias -->
+    <div class="slide slide-13">
+        <h2>Referencias</h2>
+        <ol class="refs-list">
+            <li><strong>Electronics-Tutorials</strong> — Ohm's Law Tutorial and Power in Electrical Circuits</li>
+            <li><strong>Unicrom</strong> — Ley de Ohm y la potencia eléctrica</li>
+            <li><strong>OpenStax</strong> — Energía eléctrica y potencia (Física Universitaria Vol. 2)</li>
+            <li><strong>Cursos Aula 21</strong> — Potencia Eléctrica: Guía Completa</li>
+            <li><strong>Rohm TechWeb</strong> — Ohm's Law: Voltage, Current, and Resistance</li>
+            <li><strong>Sengpiel Audio</strong> — Formula Wheel Electrical Engineering</li>
+            <li><strong>Efecto LED</strong> — Qué es y cómo se calcula la potencia eléctrica</li>
+        </ol>
+        <p class="thanks">⚡ ¡Gracias por su atención!</p>
+    </div>
+</div>
+
+<div class="nav-controls">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">◀ Anterior</button>
+    <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">13</span></span>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente ▶</button>
+</div>
+
+<div class="kb-hint">Usa ← → o las flechas del teclado para navegar</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+document.getElementById('totalSlides').textContent = totalSlides;
+
+function updateSlide() {
+    slides.forEach((slide, index) => {
+        slide.classList.remove('active');
+        if (index === currentSlide) slide.classList.add('active');
+    });
+    document.getElementById('currentSlide').textContent = currentSlide + 1;
+    document.getElementById('prevBtn').disabled = currentSlide === 0;
+    document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+    const progress = ((currentSlide + 1) / totalSlides) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+}
+
+function changeSlide(direction) {
+    const newSlide = currentSlide + direction;
+    if (newSlide >= 0 && newSlide < totalSlides) {
+        currentSlide = newSlide;
+        updateSlide();
+    }
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); }
+    else if (e.key === 'Home') { e.preventDefault(); currentSlide = 0; updateSlide(); }
+    else if (e.key === 'End') { e.preventDefault(); currentSlide = totalSlides - 1; updateSlide(); }
+});
+
+let touchStartX = 0;
+document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) { diff > 0 ? changeSlide(1) : changeSlide(-1); }
+});
+
+updateSlide();
+</script>
+</body>
+</html>

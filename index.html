@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentaciones Electromecánica</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0d1229 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #00e676, #00bcd4, #ffc107);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+}
+header p {
+    font-size: 1.2rem;
+    color: #a0aec0;
+}
+.presentations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    width: 100%;
+}
+.pres-card {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.pres-card:hover {
+    transform: translateY(-10px);
+    border-color: #00e676;
+    box-shadow: 0 20px 40px rgba(0,230,118,0.2);
+}
+.pres-card .icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+.pres-card h2 {
+    font-size: 1.4rem;
+    color: #ffc107;
+    margin-bottom: 10px;
+}
+.pres-card .desc {
+    font-size: 0.95rem;
+    color: #a0aec0;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+.pres-card .slides-count {
+    display: inline-block;
+    background: rgba(0,230,118,0.15);
+    border: 1px solid #00e676;
+    color: #00e676;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.pres-card .topics {
+    margin-top: 15px;
+    font-size: 0.8rem;
+    color: #8892b0;
+}
+.pres-card .topics span {
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin: 3px;
+}
+footer {
+    margin-top: 60px;
+    text-align: center;
+    color: #8892b0;
+    font-size: 0.9rem;
+}
+footer a {
+    color: #00e676;
+    text-decoration: none;
+}
+@media (max-width: 600px) {
+    header h1 { font-size: 2rem; }
+    .presentations-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>⚡ PRESENTACIONES ELECTROMECÁNICA</h1>
+    <p>Material didáctico interactivo para formación técnica</p>
+</header>
+
+<div class="presentations-grid">
+    <a href="ley-de-ohm.html" class="pres-card">
+        <div class="icon">⚡</div>
+        <h2>Ley de Ohm</h2>
+        <p class="desc">Fundamentos de circuitos eléctricos: voltaje, corriente, resistencia y sus relaciones.</p>
+        <span class="slides-count">12 diapositivas</span>
+        <div class="topics">
+            <span>V = I×R</span>
+            <span>Triángulo de Ohm</span>
+            <span>Circuitos</span>
+            <span>Ejemplos</span>
+        </div>
+    </a>
+
+    <a href="potencia-electrica.html" class="pres-card">
+        <div class="icon">🔥</div>
+        <h2>Potencia Eléctrica</h2>
+        <p class="desc">Relaciones entre P, V, I y R. Rueda de fórmulas, energía y rendimiento.</p>
+        <span class="slides-count">13 diapositivas</span>
+        <div class="topics">
+            <span>P = V×I</span>
+            <span>P = V²/R</span>
+            <span>P = I²×R</span>
+            <span>Energía</span>
+        </div>
+    </a>
+
+    <a href="componentes.html" class="pres-card">
+        <div class="icon">🔧</div>
+        <h2>Componentes Electrónicos</h2>
+        <p class="desc">Resistencias, condensadores, bobinas, diodos, transistores, tiristores, relés y más.</p>
+        <span class="slides-count">15 diapositivas</span>
+        <div class="topics">
+            <span>Pasivos</span>
+            <span>Activos</span>
+            <span>Control</span>
+            <span>Protección</span>
+        </div>
+    </a>
+</div>
+
+<footer>
+    <p>📚 Material de formación para Electromecánica Industrial</p>
+    <p style="margin-top:8px;">Desarrollado con ❤️ para estudiantes y técnicos</p>
+</footer>
+</body>
+</html>
